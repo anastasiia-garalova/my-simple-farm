@@ -27,24 +27,18 @@ class TaskController extends Controller
         $this->authorize('viewAny', Task::class);
 
         $tasks = Task::with([
-            'field:id,name',
-            'season:id,name',
             'taskType:id,name',
-            'combinedTask:id,name',
             'creator:id,name'
         ])
-            ->orderBy('planned_for', 'asc')
+            ->orderBy('id', 'asc')
             ->latest()
             ->get()
             ->map(fn(Task $task) => [
                 'id' => $task->id,
                 'title' => $task->title,
-                'field' => $task->field?->name,
-                'season' => $task->season?->name,
                 'task_type' => $task->taskType?->name,
-                'combined_task' => $task->combinedTask?->name,
-                'status' => $task->status->value,
-                'planned_for' => $task->planned_for->format('Y-m-d H:i'),
+                'notes' => $task->notes,
+                'image_url' => $task->image_url,
                 'creator' => [
                     'id' => $task->creator?->id,
                     'name' => $task->creator?->name,
@@ -57,7 +51,6 @@ class TaskController extends Controller
 
         return Inertia::render('tasks/index', [
             'tasks' => $tasks,
-            'statuses' => TaskStatus::values(),
         ]);
     }
 
@@ -66,12 +59,7 @@ class TaskController extends Controller
         $this->authorize('create', Task::class);
 
         return Inertia::render('tasks/create', [
-            'statuses' => TaskStatus::values(),
-
-            'fields' => Field::select('id', 'name')->get(),
-            'seasons' => Season::select('id', 'name')->get(),
             'taskTypes' => TaskType::select('id', 'name')->get(),
-            'combinedTasks' => CombinedTask::select('id', 'name')->get(),
         ]);
     }
 
@@ -88,19 +76,15 @@ class TaskController extends Controller
     {
         $this->authorize('view', $task);
 
-        $task->load(['field', 'season', 'taskType', 'combinedTask', 'creator']);
+        $task->load(['taskType', 'creator']);
 
         return Inertia::render('tasks/show', [
             'task' => [
                 'id' => $task->id,
                 'title' => $task->title,
-                'field' => $task->field?->name,
-                'season' => $task->season?->name,
                 'task_type' => $task->taskType?->name,
-                'combined_task' => $task->combinedTask?->name,
-                'status' => $task->status->value,
-                'planned_for' => $task->planned_for->format('Y-m-d H:i'),
                 'notes' => $task->notes,
+                'image_url' => $task->image_url,
                 'creator' => [
                     'id' => $task->creator?->id,
                     'name' => $task->creator?->name,
@@ -117,20 +101,12 @@ class TaskController extends Controller
             'task' => [
                 'id' => $task->id,
                 'title' => $task->title,
-                'field_id' => $task->field_id,
-                'season_id' => $task->season_id,
                 'task_type_id' => $task->task_type_id,
-                'combined_task_id' => $task->combined_task_id,
-                'status' => $task->status->value,
-                'planned_for' => $task->planned_for->format('Y-m-d H:i'),
                 'notes' => $task->notes,
+                'image_url' => $task->image_url,
             ],
-            'statuses' => TaskStatus::values(),
 
-            'fields' => Field::select('id', 'name')->get(),
-            'seasons' => Season::select('id', 'name')->get(),
             'taskTypes' => TaskType::select('id', 'name')->get(),
-            'combinedTasks' => CombinedTask::select('id', 'name')->get(),
         ]);
     }
 

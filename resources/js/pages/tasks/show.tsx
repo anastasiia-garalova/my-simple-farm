@@ -1,150 +1,90 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { ArrowLeft, Pencil, Sprout } from 'lucide-react';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-    Card,
-    CardContent,
-    CardHeader,
-    CardTitle,
-    CardDescription,
-} from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
-import type { BreadcrumbItem } from '@/types';
 
-type TaskShowPageProps = {
+type ShowProps = {
     task: {
         id: number;
         title: string;
-        field?: string;
-        season?: string;
-        task_type?: string;
-        combined_task?: string;
-        status: string;
-        planned_for?: string | null;
+        task_type?: string | null;
         notes?: string | null;
-        creator: {
-            id?: number;
-            name?: string;
-        };
-        can?: {
-            update: boolean;
-        };
+        image_url?: string | null;
+        creator: { name?: string | null };
     };
+    can?: { update: boolean };
     flash?: { success?: string };
 };
 
 export default function TaskShowPage() {
-    const { task, flash } = usePage<TaskShowPageProps>().props;
-
-    const breadcrumbs: BreadcrumbItem[] = [
-        { title: 'Tasks', href: '/tasks' },
-        { title: task.title, href: `/tasks/${task.id}` },
-    ];
+    const { task, can, flash } = usePage<ShowProps>().props;
 
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
+        <AppLayout
+            breadcrumbs={[
+                { title: 'Aufgaben', href: '/tasks' },
+                { title: task.title, href: `/tasks/${task.id}` },
+            ]}
+        >
             <Head title={task.title} />
 
-            <div className="flex flex-1 flex-col gap-6 rounded-xl p-4">
-                <Card>
-                    <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                        <div className="space-y-1">
+            <div className="min-h-full bg-[#f7f9f4] p-4 md:p-6">
+                <div className="mx-auto max-w-3xl">
+                    <div className="mb-4 flex flex-wrap justify-between gap-2">
+                        <Button asChild variant="outline" size="sm">
+                            <Link href="/tasks">
+                                <ArrowLeft size={15} />
+                                Zurück
+                            </Link>
+                        </Button>
+
+                        {can?.update && (
+                            <Button asChild size="sm" className="bg-green-700 hover:bg-green-800">
+                                <Link href={`/tasks/${task.id}/edit`}>
+                                    <Pencil size={15} />
+                                    Bearbeiten
+                                </Link>
+                            </Button>
+                        )}
+                    </div>
+
+                    {flash?.success && (
+                        <div className="mb-4 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                            {flash.success}
+                        </div>
+                    )}
+
+                    <article className="overflow-hidden rounded-2xl border border-green-200 bg-white shadow-sm">
+                        {task.image_url ? (
+                            <img src={task.image_url} alt={task.title} className="h-64 w-full object-cover" />
+                        ) : (
+                            <div className="flex h-32 items-center justify-center bg-green-50 text-green-700">
+                                <Sprout size={48} strokeWidth={1.4} />
+                            </div>
+                        )}
+
+                        <div className="p-5 md:p-6">
                             <div className="flex flex-wrap items-center gap-2">
-                                <CardTitle>{task.title}</CardTitle>
-                                <Badge variant="outline">{task.status}</Badge>
+                                <h1 className="text-2xl font-bold break-words text-gray-900">{task.title}</h1>
                                 {task.task_type && (
-                                    <Badge variant="secondary">
+                                    <Badge className="border-0 bg-green-100 px-3 py-1 text-green-800">
                                         {task.task_type}
                                     </Badge>
                                 )}
                             </div>
-                            <CardDescription>
-                                Detailansicht der Task
-                            </CardDescription>
+
+                            <p className="mt-4 text-sm leading-relaxed whitespace-pre-line text-gray-600">
+                                {task.notes || 'Keine Beschreibung vorhanden.'}
+                            </p>
+
+                            <p className="mt-5 border-t border-gray-100 pt-3 text-xs text-gray-500">
+                                Aufgabe #{task.id}, erstellt von {task.creator.name ?? 'Unbekannt'}
+                            </p>
                         </div>
-
-                        <div className="flex gap-2">
-                            <Button asChild variant="outline">
-                                <Link href="/tasks">Zur Übersicht</Link>
-                            </Button>
-
-                            {task.can?.update && (
-                                <Button asChild variant="outline">
-                                    <Link href={`/tasks/${task.id}/edit`}>
-                                        Bearbeiten
-                                    </Link>
-                                </Button>
-                            )}
-                        </div>
-                    </CardHeader>
-
-                    <CardContent className="space-y-4">
-                        {flash?.success && (
-                            <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
-                                {flash.success}
-                            </div>
-                        )}
-
-                        <div className="grid gap-4 md:grid-cols-2">
-                            <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">Feld</p>
-                                <p className="text-sm text-muted-foreground">
-                                    {task.field || 'Unbekannt'}
-                                </p>
-                            </div>
-
-                            <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">Saison</p>
-                                <p className="text-sm text-muted-foreground">
-                                    {task.season || 'Unbekannt'}
-                                </p>
-                            </div>
-
-                            <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">
-                                    Task Type
-                                </p>
-                                <p className="text-sm text-muted-foreground">
-                                    {task.task_type || 'Unbekannt'}
-                                </p>
-                            </div>
-
-                            <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">
-                                    Combined Task
-                                </p>
-                                <p className="text-sm text-muted-foreground">
-                                    {task.combined_task || 'Keine'}
-                                </p>
-                            </div>
-
-                            <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">
-                                    Geplant für
-                                </p>
-                                <p className="text-sm text-muted-foreground">
-                                    {task.planned_for || 'Nicht gesetzt'}
-                                </p>
-                            </div>
-
-                            <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">
-                                    Erstellt von
-                                </p>
-                                <p className="text-sm text-muted-foreground">
-                                    {task.creator.name || 'Unbekannt'}
-                                </p>
-                            </div>
-
-                            <div className="rounded-lg border p-4 md:col-span-2">
-                                <p className="text-sm font-medium">Notizen</p>
-                                <p className="text-sm text-muted-foreground">
-                                    {task.notes || 'Keine Notizen'}
-                                </p>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
+                    </article>
+                </div>
             </div>
         </AppLayout>
     );

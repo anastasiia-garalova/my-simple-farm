@@ -44,14 +44,6 @@ class TaskPolicy
             return true;
         }
 
-        if ($task->status === TaskStatus::Completed) {
-            return false;
-        }
-
-        if ($task->status === TaskStatus::Cancelled) {
-            return false;
-        }
-
         return $user->can('manage fields');
     }
 }
