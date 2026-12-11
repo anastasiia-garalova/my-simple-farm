@@ -4,7 +4,6 @@ import {
     BookOpen,
     Building2,
     CalendarRange,
-    CheckSquare,
     ClipboardList,
     FileText,
     FolderGit2,

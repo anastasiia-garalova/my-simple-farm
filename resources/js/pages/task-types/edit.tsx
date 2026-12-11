@@ -1,5 +1,5 @@
-import { FormEvent } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
+import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     Card,

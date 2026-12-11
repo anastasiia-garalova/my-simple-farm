@@ -1,5 +1,5 @@
-import { FormEvent } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
+import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -57,8 +57,12 @@ export default function HarvestEntryFormPage({
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (isEdit) form.patch(`/harvest-entries/${harvestEntry?.id}`);
-        else form.post('/harvest-entries');
+
+        if (isEdit) {
+form.patch(`/harvest-entries/${harvestEntry?.id}`);
+} else {
+form.post('/harvest-entries');
+}
     };
 
     return (
