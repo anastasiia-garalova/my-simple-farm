@@ -65,6 +65,7 @@ it('returns 404 if task does not exist', function () {
 });
 
 it('forbids unauthorized user from editing a task', function () {
+    /** @var \Tests\TestCase $this */
     [, $admin, $taskType] = createTaskContext();
 
     // Создаём задачу от имени администратора
