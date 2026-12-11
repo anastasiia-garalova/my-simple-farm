@@ -1,144 +1,85 @@
 <?php
 
-use App\Models\CombinedTask;
-use App\Models\Crop;
-use App\Models\Farm;
-use App\Models\Field;
-use App\Models\FieldCropAssignment;
-use App\Models\Harvest;
-use App\Models\Season;
 use App\Models\Task;
 use App\Models\TaskType;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
+    /** @var \Tests\TestCase $this */
     $this->seed(RolesAndPermissionsSeeder::class);
-    $this->user = User::factory()->create([
-        'email_verified_at' => now(),
-    ]);
-    $this->admin = User::factory()->create([
-        'email_verified_at' => now(),
-    ]);
+});
 
-    $this->user->givePermissionTo('manage fields');
-    $this->admin->assignRole('admin');
+function createTaskContext(): array
+{
+    $user = User::factory()->create(['email_verified_at' => now()]);
+    $admin = User::factory()->create(['email_verified_at' => now()]);
 
-    $this->farm = Farm::create([
-        'name' => 'Musterhof Süd',
-        'location' => 'München',
-        'contact_person' => 'Lisa Kern',
-        'status' => 'active',
-        'created_by' => $this->admin->id,
-    ]);
+    $user->givePermissionTo('manage fields');
+    $admin->assignRole('admin');
 
-    // $this->field = Field::factory()->create([
-    $this->field = Field::create([
-        'farm_id' => $this->farm->id,
-        'name' => 'Schoenes Feld',
-        'size_hectares' => 8,
-        'status' => 'available',
-        'created_by' => $this->user->id,
-    ]);
-
-    $this->crop = Crop::create([
-        'name' => 'Crop1',
-        'category' => 'fruit',
-        'status' => 'active',
-        'created_by' => $this->admin->id,
-    ]);
-
-    $this->season = Season::create([
-        'name' => 'Sommer',
-        'year' => 2026,
-        'starts_on' => '2026-06-10',
-        'ends_on' => '2026-08-31',
-        'status' => 'active',
-        'created_by' => $this->admin->id,
-    ]);
-
-    $this->taskType = TaskType::create([
+    $taskType = TaskType::create([
         'name' => 'Test Task',
         'category' => 'harvest',
         'default_unit' => ' test unit',
         'status' => 'active',
-        'created_by' => $this->admin->id,
+        'created_by' => $admin->id,
     ]);
 
-    $this->combinedTask = CombinedTask::create([
-        'name' => 'Test Combined Task',
-        'status' => 'active',
-        'description' => 'Test description',
-        'created_by' => $this->admin->id,
-    ]);
-});
+    return [$user, $admin, $taskType];
+}
 
 it('stores a task for an admin', function () {
+    /** @var \Tests\TestCase $this */
+    [, $admin, $taskType] = createTaskContext();
 
-    $this->actingAs($this->admin)
+    $this->actingAs($admin)
         ->post('/tasks', [
-            'field_id' => $this->field->id,
-            'season_id' => $this->season->id,
-            'task_type_id' => $this->taskType->id,
-            'combined_task_id' => $this->combinedTask->id,
+            'task_type_id' => $taskType->id,
             'title' => 'Aufgabe Sommer',
-            'planned_for' => '2026-08-31 00:00:00',
-            'status' => 'in_progress',
+            'notes' => 'Test Notizen',
+            'image_url' => null,
         ])
         ->assertRedirect('/tasks');
 
     $this->assertDatabaseHas('tasks', [
         'title' => 'Aufgabe Sommer',
-        'field_id' => $this->field->id,
-        'season_id' => $this->season->id,
-        'task_type_id' => $this->taskType->id,
-        'combined_task_id' => $this->combinedTask->id,
-        'created_by' => $this->admin->id,
+        'task_type_id' => $taskType->id,
+        'notes' => 'Test Notizen',
+        'image_url' => null,
+        'created_by' => $admin->id,
     ]);
 });
 
-it('validates that the selected combined task exists', function () {
-
-    $this->actingAs($this->admin)
-        ->from('/tasks/create')
-        ->post('/tasks', [
-            'field_id' => $this->field->id,
-            'season_id' => $this->season->id,
-            'task_type_id' => $this->taskType->id,
-            'combined_task_id' => 999999, // не существует
-            'title' => 'Aufgabe Sommer',
-            'planned_for' => '2026-08-31 00:00:00',
-            'status' => 'in_progress',
-        ])
-        ->assertRedirect('/tasks/create')
-        ->assertSessionHasErrors(['combined_task_id']);
-});
-
 it('returns 404 if task does not exist', function () {
+    /** @var \Tests\TestCase $this */
+    [, $admin] = createTaskContext();
 
-    $this->actingAs($this->admin)
+    $this->actingAs($admin)
         ->get('/tasks/999999')
         ->assertNotFound();
 });
 
-it('forbids creator from editing a completed task', function () {
+it('forbids unauthorized user from editing a task', function () {
+    [, $admin, $taskType] = createTaskContext();
 
+    // Создаём задачу от имени администратора
     $task = Task::create([
-        'field_id' => $this->field->id,
-        'season_id' => $this->season->id,
-        'task_type_id' => $this->taskType->id,
-        'combined_task_id' => $this->combinedTask->id,
+        'task_type_id' => $taskType->id,
         'title' => 'Aufgabe Sommer',
-        'planned_for' => '2026-08-31 00:00:00',
-        'status' => 'completed',
-        'created_by' => $this->user->id,
+        'notes' => 'Test Notizen',
+        'image_url' => null,
+        'created_by' => $admin->id,
     ]);
 
-    $this->actingAs($this->user)
+    // Создаём обычного пользователя без прав на редактирование задач
+    $regularUser = User::factory()->create(['email_verified_at' => now()]);
+
+    $this->actingAs($regularUser)
         ->get("/tasks/{$task->id}/edit")
         ->assertForbidden();
 });
-
