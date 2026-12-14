@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\CombinedTask;
 use App\Models\Crop;
 use App\Models\Farm;
 use App\Models\Field;
@@ -35,7 +34,6 @@ beforeEach(function () {
         'created_by' => $this->admin->id,
     ]);
 
-   // $this->field = Field::factory()->create([
     $this->field = Field::create([
         'farm_id' => $this->farm->id,
         'name' => 'Schoenes Feld',
@@ -75,13 +73,6 @@ beforeEach(function () {
         'category' => 'harvest',
         'default_unit' => ' test unit',
         'status' => 'active',
-        'created_by' => $this->admin->id,
-    ]);
-
-    $this->combinedTask = CombinedTask::create([
-        'name' => 'Test Combined Task',
-        'status' => 'active',
-        'description' => 'Test description',
         'created_by' => $this->admin->id,
     ]);
 

@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\CombinedTaskController;
 use App\Http\Controllers\CropController;
 use App\Http\Controllers\FarmController;
 use App\Http\Controllers\FieldController;
@@ -13,7 +12,6 @@ use App\Http\Controllers\SeasonController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskTypeController;
 use App\Http\Controllers\Teaching\PermissionDemoController;
-use App\Http\Controllers\WorkItemController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 
@@ -131,24 +129,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('field-crop-assignments/{fieldCropAssignment}', [FieldCropAssignmentController::class, 'update'])
         ->name('field-crop-assignments.update');
 
-    Route::get('work-items', [WorkItemController::class, 'index'])
-        ->name('work-items.index');
-
-    Route::get('work-items/create', [WorkItemController::class, 'create'])
-        ->name('work-items.create');
-
-    Route::post('work-items', [WorkItemController::class, 'store'])
-        ->name('work-items.store');
-
-    Route::get('work-items/{workItem}', [WorkItemController::class, 'show'])
-        ->name('work-items.show');
-
-    Route::get('work-items/{workItem}/edit', [WorkItemController::class, 'edit'])
-        ->name('work-items.edit');
-
-    Route::patch('work-items/{workItem}', [WorkItemController::class, 'update'])
-        ->name('work-items.update');
-
     Route::get('task-types', [TaskTypeController::class, 'index'])
         ->name('task-types.index');
 
@@ -166,24 +146,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::patch('task-types/{taskType}', [TaskTypeController::class, 'update'])
         ->name('task-types.update');
-
-    Route::get('combined-tasks', [CombinedTaskController::class, 'index'])
-        ->name('combined-tasks.index');
-
-    Route::get('combined-tasks/create', [CombinedTaskController::class, 'create'])
-        ->name('combined-tasks.create');
-
-    Route::post('combined-tasks', [CombinedTaskController::class, 'store'])
-        ->name('combined-tasks.store');
-
-    Route::get('combined-tasks/{combinedTask}', [CombinedTaskController::class, 'show'])
-        ->name('combined-tasks.show');
-
-    Route::get('combined-tasks/{combinedTask}/edit', [CombinedTaskController::class, 'edit'])
-        ->name('combined-tasks.edit');
-
-    Route::patch('combined-tasks/{combinedTask}', [CombinedTaskController::class, 'update'])
-        ->name('combined-tasks.update');
 
     Route::get('tasks', [TaskController::class, 'index'])
         ->name('tasks.index');

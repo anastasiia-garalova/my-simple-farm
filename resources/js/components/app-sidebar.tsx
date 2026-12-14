@@ -45,11 +45,6 @@ const mainNavItems: NavItem[] = [
         icon: KeyRound,
     },
     {
-        title: 'Work Items',
-        href: '/work-items',
-        icon: SquareCheckBig,
-    },
-    {
         title: 'Betriebe',
         href: '/farms',
         icon: Building2,
@@ -83,11 +78,6 @@ const mainNavItems: NavItem[] = [
         title: 'Tasks',
         href: '/tasks',
         icon: ClipboardList,
-    },
-    {
-        title: 'Kombinierte Tasks',
-        href: '/combined-tasks',
-        icon: Layers,
     },
     {
         title: 'Ernten',
