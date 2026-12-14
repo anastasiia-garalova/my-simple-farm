@@ -11,6 +11,7 @@ use App\Http\Controllers\HarvestTeamController;
 use App\Http\Controllers\SeasonController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskTypeController;
+use App\Http\Controllers\TaskFieldCropAssignmentController;
 use App\Http\Controllers\Teaching\PermissionDemoController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
@@ -236,6 +237,27 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::patch('harvest-losses/{harvestLoss}', [HarvestLossController::class, 'update'])
         ->name('harvest-losses.update');
+
+        Route::get('task-field-crop-assignments', [TaskFieldCropAssignmentController::class, 'index'])
+        ->name('task-field-crop-assignments.index');
+
+    Route::get('task-field-crop-assignments/create', [TaskFieldCropAssignmentController::class, 'create'])
+        ->name('task-field-crop-assignments.create');
+
+    Route::post('task-field-crop-assignments', [TaskFieldCropAssignmentController::class, 'store'])
+        ->name('task-field-crop-assignments.store');
+
+    Route::get('task-field-crop-assignments/{taskFieldCropAssignment}', [TaskFieldCropAssignmentController::class, 'show'])
+        ->name('task-field-crop-assignments.show');
+
+    Route::get('task-field-crop-assignments/{taskFieldCropAssignment}/edit', [TaskFieldCropAssignmentController::class, 'edit'])
+        ->name('task-field-crop-assignments.edit');
+
+    Route::patch('task-field-crop-assignments/{taskFieldCropAssignment}', [TaskFieldCropAssignmentController::class, 'update'])
+        ->name('task-field-crop-assignments.update');
+
+    Route::delete('task-field-crop-assignments/{taskFieldCropAssignment}', [TaskFieldCropAssignmentController::class, 'destroy'])
+    ->name('task-field-crop-assignments.destroy');
 
 });
 

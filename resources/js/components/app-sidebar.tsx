@@ -3,12 +3,12 @@ import {
     AlertTriangle,
     BookOpen,
     Building2,
+    CalendarCheck2,
     CalendarRange,
     ClipboardList,
     FileText,
     FolderGit2,
     KeyRound,
-    Layers,
     LayoutGrid,
     Link2,
     Map,
@@ -92,13 +92,19 @@ const mainNavItems: NavItem[] = [
     {
         title: 'Ernteerfassungen',
         href: '/harvest-entries',
-        icon: FileText, // команды
+        icon: FileText, 
     },
     {
         title: 'Ernteverluste',
         href: '/harvest-losses',
         icon: AlertTriangle, // предупреждение / потери
     },
+    {
+        title: 'Aufgabenzuweisung',
+        href: '/task-field-crop-assignments',
+        icon: CalendarCheck2,
+    },
+    
 ];
 
 const footerNavItems: NavItem[] = [
