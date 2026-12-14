@@ -13,15 +13,10 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('field_id')->constrained('fields')->cascadeOnDelete();
-            $table->foreignId('season_id')->constrained('seasons')->onDelete('set null');
-            $table->foreignId('task_type_id')->constrained('task_types')->onDelete('set null');
-            $table->foreignId('combined_task_id')->nullable()->constrained('combined_tasks')->onDelete('set null');
-
             $table->string('title', 150);
-            $table->dateTime('planned_for');
-            $table->string('status', 20);
             $table->text('notes')->nullable();
+            $table->foreignId('task_type_id')->nullable()->constrained('task_types')->nullOnDelete();
+            $table->string('image_url', 255)->nullable();
             $table->foreignId('created_by')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
