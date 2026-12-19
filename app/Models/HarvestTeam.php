@@ -29,7 +29,7 @@ class HarvestTeam extends Model
     {
         return $this->belongsToMany(
             User::class,
-            'harvest_team_members',  // pivot table
+            'harvest_team_members',  
             'harvest_team_id',
             'user_id'
         );
