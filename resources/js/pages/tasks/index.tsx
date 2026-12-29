@@ -1,4 +1,3 @@
-
 import { Head, Link, usePage } from '@inertiajs/react';
 import {
     ArrowUpRight,
@@ -45,9 +44,7 @@ type TaskIndexPageProps = {
     };
 };
 
-const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Aufgaben', href: '/tasks' },
-];
+const breadcrumbs: BreadcrumbItem[] = [{ title: 'Aufgaben', href: '/tasks' }];
 
 const taskStyles = [
     {
@@ -115,10 +112,7 @@ function getTaskStyle(type?: string | null) {
         return taskStyles[3];
     }
 
-    if (
-        value.includes('hand') ||
-        value.includes('manuell')
-    ) {
+    if (value.includes('hand') || value.includes('manuell')) {
         return taskStyles[4];
     }
 
@@ -175,11 +169,9 @@ export default function TaskIndexPage() {
             <Head title="Landwirtschaftliche Aufgaben" />
 
             <div className="min-h-full bg-[#f7f9f4] p-4 md:p-6">
-
                 {/* COMPACT HEADER */}
                 <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#14532d] to-[#23803c] px-5 py-5 text-white shadow-sm md:px-7">
-
-                    <div className="absolute -right-4 -top-8 opacity-10">
+                    <div className="absolute -top-8 -right-4 opacity-10">
                         <Leaf size={145} />
                     </div>
 
@@ -195,7 +187,8 @@ export default function TaskIndexPage() {
                                 </h1>
 
                                 <p className="mt-1 text-xs text-green-100 md:text-sm">
-                                    Verwaltung Ihrer landwirtschaftlichen Arbeiten
+                                    Verwaltung Ihrer landwirtschaftlichen
+                                    Arbeiten
                                 </p>
                             </div>
                         </div>
@@ -219,10 +212,7 @@ export default function TaskIndexPage() {
                         </p>
                     </div>
 
-                    <Button
-                        asChild
-                        className="bg-green-700 hover:bg-green-800"
-                    >
+                    <Button asChild className="bg-green-700 hover:bg-green-800">
                         <Link href="/tasks/create">
                             <Plus size={17} />
                             Neue Aufgabe erstellen
@@ -252,7 +242,8 @@ export default function TaskIndexPage() {
                         </h3>
 
                         <p className="mt-2 text-sm text-gray-500">
-                            Erstellen Sie Ihre erste landwirtschaftliche Aufgabe.
+                            Erstellen Sie Ihre erste landwirtschaftliche
+                            Aufgabe.
                         </p>
 
                         <Button
@@ -277,7 +268,6 @@ export default function TaskIndexPage() {
                                     className={`group overflow-hidden rounded-2xl border ${style.border} bg-white shadow-sm transition-shadow hover:shadow-md`}
                                 >
                                     <div className="flex flex-col sm:flex-row">
-
                                         {/* SMALL IMAGE */}
                                         <div className="relative h-40 shrink-0 overflow-hidden bg-gray-100 sm:h-[145px] sm:w-[215px] md:w-[240px]">
                                             {task.image_url ? (
@@ -287,11 +277,15 @@ export default function TaskIndexPage() {
                                                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                                 />
                                             ) : (
-                                                <div className={`flex h-full w-full flex-col items-center justify-center ${style.background}`}>
+                                                <div
+                                                    className={`flex h-full w-full flex-col items-center justify-center ${style.background}`}
+                                                >
                                                     <TaskIcon
                                                         size={48}
                                                         strokeWidth={1.4}
-                                                        className={style.color.split(' ').pop()}
+                                                        className={style.color
+                                                            .split(' ')
+                                                            .pop()}
                                                     />
 
                                                     <span className="mt-2 text-xs font-medium text-gray-500">
@@ -300,50 +294,69 @@ export default function TaskIndexPage() {
                                                 </div>
                                             )}
 
-                                            <div className="absolute left-2 top-2 rounded-md bg-white/90 px-2 py-1 text-[10px] font-bold text-gray-600 shadow-sm">
+                                            <div className="absolute top-2 left-2 rounded-md bg-white/90 px-2 py-1 text-[10px] font-bold text-gray-600 shadow-sm">
                                                 #{task.id}
                                             </div>
                                         </div>
 
                                         {/* TASK INFORMATION */}
-                                            <div className="min-w-0 flex-1 p-4 md:px-6">
-                                                <div className="flex flex-wrap items-start justify-between gap-3">
-                                                    <div className="flex min-w-0 flex-wrap items-center gap-2">
-                                                        <h3 className="text-lg font-bold break-words text-gray-900">
-                                                            {task.title}
-                                                        </h3>
-                                                    </div>
-
-                                                    <div className="flex shrink-0 gap-2">
-                                                        {task.can.view && (
-                                                            <Button asChild size="sm" variant="outline" className="border-green-200 text-green-800 hover:bg-green-50">
-                                                                <Link href={`/tasks/${task.id}`}>
-                                                                    Details
-                                                                    <ArrowUpRight size={15} />
-                                                                </Link>
-                                                            </Button>
-                                                        )}
-                                                        {task.can.update && (
-                                                            <Button asChild size="sm" className="bg-green-700 hover:bg-green-800">
-                                                                <Link href={`/tasks/${task.id}/edit`}>Bearbeiten</Link>
-                                                            </Button>
-                                                        )}
-                                                    </div>
+                                        <div className="min-w-0 flex-1 p-4 md:px-6">
+                                            <div className="flex flex-wrap items-start justify-between gap-3">
+                                                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                                                    <h3 className="text-lg font-bold break-words text-gray-900">
+                                                        {task.title}
+                                                    </h3>
                                                 </div>
 
-                                                <p className="mt-2 text-sm text-gray-500">
-                                                    {task.task_type && (
-                                                            <Badge className={`${style.badge} border-0 px-3 py-1`}>
-                                                                {task.task_type}
-                                                            </Badge>
-                                                        )}
-                                                </p>
-                                                <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-600">
-                                                    {task.notes || 'Keine Beschreibung vorhanden.'}
-                                                </p>
+                                                <div className="flex shrink-0 gap-2">
+                                                    {task.can.view && (
+                                                        <Button
+                                                            asChild
+                                                            size="sm"
+                                                            variant="outline"
+                                                            className="border-green-200 text-green-800 hover:bg-green-50"
+                                                        >
+                                                            <Link
+                                                                href={`/tasks/${task.id}`}
+                                                            >
+                                                                Details
+                                                                <ArrowUpRight
+                                                                    size={15}
+                                                                />
+                                                            </Link>
+                                                        </Button>
+                                                    )}
+                                                    {task.can.update && (
+                                                        <Button
+                                                            asChild
+                                                            size="sm"
+                                                            className="bg-green-700 hover:bg-green-800"
+                                                        >
+                                                            <Link
+                                                                href={`/tasks/${task.id}/edit`}
+                                                            >
+                                                                Bearbeiten
+                                                            </Link>
+                                                        </Button>
+                                                    )}
+                                                </div>
                                             </div>
-                                            </div>
-                                    
+
+                                            <p className="mt-2 text-sm text-gray-500">
+                                                {task.task_type && (
+                                                    <Badge
+                                                        className={`${style.badge} border-0 px-3 py-1`}
+                                                    >
+                                                        {task.task_type}
+                                                    </Badge>
+                                                )}
+                                            </p>
+                                            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-600">
+                                                {task.notes ||
+                                                    'Keine Beschreibung vorhanden.'}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </article>
                             );
                         })}

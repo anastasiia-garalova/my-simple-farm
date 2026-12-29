@@ -117,49 +117,126 @@ const STATUS_CONFIG: Record<
 
 function getTaskStyle(type?: string | null) {
     const value = type?.toLowerCase() ?? '';
-    if (value.includes('saat') || value.includes('pflanz') || value.includes('posev') || value.includes('aussaat')) {
-        return { icon: Sprout, color: 'bg-green-100 text-green-700', border: 'border-green-200' };
+
+    if (
+        value.includes('saat') ||
+        value.includes('pflanz') ||
+        value.includes('posev') ||
+        value.includes('aussaat')
+    ) {
+        return {
+            icon: Sprout,
+            color: 'bg-green-100 text-green-700',
+            border: 'border-green-200',
+        };
     }
-    if (value.includes('bewässer') || value.includes('wasser') || value.includes('poliv')) {
-        return { icon: Droplets, color: 'bg-sky-100 text-sky-700', border: 'border-sky-200' };
+
+    if (
+        value.includes('bewässer') ||
+        value.includes('wasser') ||
+        value.includes('poliv')
+    ) {
+        return {
+            icon: Droplets,
+            color: 'bg-sky-100 text-sky-700',
+            border: 'border-sky-200',
+        };
     }
-    if (value.includes('ernte') || value.includes('uborka') || value.includes('ernten')) {
-        return { icon: Wheat, color: 'bg-amber-100 text-amber-700', border: 'border-amber-200' };
+
+    if (
+        value.includes('ernte') ||
+        value.includes('uborka') ||
+        value.includes('ernten')
+    ) {
+        return {
+            icon: Wheat,
+            color: 'bg-amber-100 text-amber-700',
+            border: 'border-amber-200',
+        };
     }
+
     if (value.includes('hand') || value.includes('manuell')) {
-        return { icon: Hand, color: 'bg-purple-100 text-purple-700', border: 'border-purple-200' };
+        return {
+            icon: Hand,
+            color: 'bg-purple-100 text-purple-700',
+            border: 'border-purple-200',
+        };
     }
+
     if (value.includes('düng') || value.includes('udobren')) {
-        return { icon: FlaskConical, color: 'bg-emerald-100 text-emerald-700', border: 'border-emerald-200' };
+        return {
+            icon: FlaskConical,
+            color: 'bg-emerald-100 text-emerald-700',
+            border: 'border-emerald-200',
+        };
     }
+
     if (value.includes('unkraut') || value.includes('sornyak')) {
-        return { icon: Bug, color: 'bg-rose-100 text-rose-700', border: 'border-rose-200' };
+        return {
+            icon: Bug,
+            color: 'bg-rose-100 text-rose-700',
+            border: 'border-rose-200',
+        };
     }
+
     if (value.includes('mähen')) {
-        return { icon: Scissors, color: 'bg-lime-100 text-lime-700', border: 'border-lime-200' };
+        return {
+            icon: Scissors,
+            color: 'bg-lime-100 text-lime-700',
+            border: 'border-lime-200',
+        };
     }
+
     if (value.includes('pflanz')) {
-        return { icon: Flower2, color: 'bg-pink-100 text-pink-700', border: 'border-pink-200' };
+        return {
+            icon: Flower2,
+            color: 'bg-pink-100 text-pink-700',
+            border: 'border-pink-200',
+        };
     }
+
     if (value.includes('boden') || value.includes('vspash')) {
-        return { icon: Shovel, color: 'bg-blue-100 text-blue-700', border: 'border-blue-200' };
+        return {
+            icon: Shovel,
+            color: 'bg-blue-100 text-blue-700',
+            border: 'border-blue-200',
+        };
     }
-    return { icon: Tractor, color: 'bg-blue-100 text-blue-700', border: 'border-blue-200' };
+
+    return {
+        icon: Tractor,
+        color: 'bg-blue-100 text-blue-700',
+        border: 'border-blue-200',
+    };
 }
 
 function formatDate(dateString: string | null | undefined): string {
-    if (!dateString) return 'Nicht festgelegt';
+    if (!dateString) {
+return 'Nicht festgelegt';
+}
+
     const datePart = dateString.slice(0, 10);
     const parts = datePart.split('-');
-    if (parts.length !== 3) return dateString;
+
+    if (parts.length !== 3) {
+return dateString;
+}
+
     const [year, month, day] = parts;
+
     return `${day}.${month}.${year}`;
 }
 
 function formatCost(cost: number | string | null | undefined): string {
-    if (cost === null || cost === undefined || cost === '') return '—';
+    if (cost === null || cost === undefined || cost === '') {
+return '—';
+}
+
     const num = typeof cost === 'string' ? parseFloat(cost) : cost;
-    if (isNaN(num)) return '—';
+
+    if (isNaN(num)) {
+return '—';
+}
 
     return (
         new Intl.NumberFormat('de-DE', {
@@ -204,7 +281,7 @@ export default function TaskFieldCropAssignmentsShow() {
     const handleDelete = () => {
         if (
             confirm(
-                `Möchten Sie den Einsatz „${assignment.task?.title || 'Unbenannt'}“ wirklich unwiderruflich löschen?`
+                `Möchten Sie den Einsatz „${assignment.task?.title || 'Unbenannt'}“ wirklich unwiderruflich löschen?`,
             )
         ) {
             router.delete(`/task-field-crop-assignments/${assignment.id}`);
@@ -219,7 +296,7 @@ export default function TaskFieldCropAssignmentsShow() {
                 <div className="mx-auto max-w-4xl">
                     {/* COMPACT HEADER */}
                     <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#14532d] to-[#23803c] px-5 py-5 text-white shadow-sm md:px-7">
-                        <div className="absolute -right-4 -top-8 opacity-10">
+                        <div className="absolute -top-8 -right-4 opacity-10">
                             <Leaf size={145} />
                         </div>
 
@@ -232,12 +309,15 @@ export default function TaskFieldCropAssignmentsShow() {
                                 <div>
                                     <div className="flex flex-wrap items-center gap-2">
                                         <h1 className="text-xl font-bold tracking-tight md:text-2xl">
-                                            {assignment.task?.title || 'Einsatzdetails'}
+                                            {assignment.task?.title ||
+                                                'Einsatzdetails'}
                                         </h1>
                                     </div>
 
                                     <p className="mt-1 text-xs text-green-100 md:text-sm">
-                                        {typeName || 'Landwirtschaftliche Arbeit'} • Einsatz #{assignment.id}
+                                        {typeName ||
+                                            'Landwirtschaftliche Arbeit'}{' '}
+                                        • Einsatz #{assignment.id}
                                     </p>
                                 </div>
                             </div>
@@ -265,10 +345,10 @@ export default function TaskFieldCropAssignmentsShow() {
                         </div>
                     )}
 
-                                        {/* TOP ACTION & STATUS BAR */}
+                    {/* TOP ACTION & STATUS BAR */}
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-green-100 bg-white px-5 py-3.5 shadow-xs">
                         <div className="flex items-center gap-3">
-                            <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">
+                            <span className="text-xs font-semibold tracking-wider text-gray-400 uppercase">
                                 Aktueller Status:
                             </span>
                             <Badge
@@ -289,7 +369,9 @@ export default function TaskFieldCropAssignmentsShow() {
                                     size="sm"
                                     className="bg-amber-600 text-white hover:bg-amber-700"
                                 >
-                                    <Link href={`/task-field-crop-assignments/${assignment.id}/edit`}>
+                                    <Link
+                                        href={`/task-field-crop-assignments/${assignment.id}/edit`}
+                                    >
                                         <Pencil size={15} className="mr-1.5" />
                                         Bearbeiten
                                     </Link>
@@ -317,7 +399,7 @@ export default function TaskFieldCropAssignmentsShow() {
                         <div className="space-y-5 lg:col-span-2">
                             {/* Task Overview Card */}
                             <div className="rounded-2xl border border-green-100 bg-white p-5 shadow-xs md:p-6">
-                                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                                <h2 className="mb-4 text-xs font-semibold tracking-wider text-gray-400 uppercase">
                                     Aufgabenbeschreibung
                                 </h2>
 
@@ -338,7 +420,8 @@ export default function TaskFieldCropAssignmentsShow() {
 
                                     <div className="min-w-0 flex-1">
                                         <h3 className="text-lg font-bold text-gray-900">
-                                            {assignment.task?.title || 'Unbenannte Aufgabe'}
+                                            {assignment.task?.title ||
+                                                'Unbenannte Aufgabe'}
                                         </h3>
                                         <p className="mt-0.5 text-sm font-medium text-green-700">
                                             {typeName || 'Allgemeine Arbeit'}
@@ -356,19 +439,23 @@ export default function TaskFieldCropAssignmentsShow() {
                             {/* Assignment Notes Card */}
                             <div className="rounded-2xl border border-green-100 bg-white p-5 shadow-xs md:p-6">
                                 <div className="mb-3 flex items-center gap-2">
-                                    <FileText size={17} className="text-green-700" />
+                                    <FileText
+                                        size={17}
+                                        className="text-green-700"
+                                    />
                                     <h2 className="text-sm font-bold text-gray-900">
                                         Bemerkungen zu diesem Einsatz
                                     </h2>
                                 </div>
 
                                 {assignment.notes ? (
-                                    <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
+                                    <p className="text-sm leading-relaxed whitespace-pre-line text-gray-700">
                                         {assignment.notes}
                                     </p>
                                 ) : (
-                                    <p className="text-sm italic text-gray-400">
-                                        Keine zusätzlichen Bemerkungen hinterlegt.
+                                    <p className="text-sm text-gray-400 italic">
+                                        Keine zusätzlichen Bemerkungen
+                                        hinterlegt.
                                     </p>
                                 )}
                             </div>
@@ -378,7 +465,7 @@ export default function TaskFieldCropAssignmentsShow() {
                         <div className="space-y-5">
                             {/* Date & Cost Card */}
                             <div className="rounded-2xl border border-green-100 bg-white p-5 shadow-xs">
-                                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                                <h2 className="mb-4 text-xs font-semibold tracking-wider text-gray-400 uppercase">
                                     Termin & Kosten
                                 </h2>
 
@@ -388,9 +475,13 @@ export default function TaskFieldCropAssignmentsShow() {
                                             <Calendar size={20} />
                                         </div>
                                         <div>
-                                            <p className="text-xs text-gray-500">Geplantes Datum</p>
+                                            <p className="text-xs text-gray-500">
+                                                Geplantes Datum
+                                            </p>
                                             <p className="text-base font-bold text-gray-900 tabular-nums">
-                                                {formatDate(assignment.planned_for)}
+                                                {formatDate(
+                                                    assignment.planned_for,
+                                                )}
                                             </p>
                                         </div>
                                     </div>
@@ -405,7 +496,9 @@ export default function TaskFieldCropAssignmentsShow() {
                                                     Geplante / Ist-Kosten
                                                 </p>
                                                 <p className="text-base font-bold text-gray-900 tabular-nums">
-                                                    {formatCost(assignment.cost)}
+                                                    {formatCost(
+                                                        assignment.cost,
+                                                    )}
                                                 </p>
                                             </div>
                                         </div>
@@ -413,9 +506,9 @@ export default function TaskFieldCropAssignmentsShow() {
                                 </div>
                             </div>
 
-                                                        {/* Field & Crop Context Card */}
+                            {/* Field & Crop Context Card */}
                             <div className="rounded-2xl border border-green-100 bg-white p-5 shadow-xs">
-                                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                                <h2 className="mb-4 text-xs font-semibold tracking-wider text-gray-400 uppercase">
                                     Standort & Kultur
                                 </h2>
 
@@ -426,7 +519,9 @@ export default function TaskFieldCropAssignmentsShow() {
                                             className="mt-0.5 shrink-0 text-green-700"
                                         />
                                         <div>
-                                            <p className="font-bold text-gray-900">{fieldName}</p>
+                                            <p className="font-bold text-gray-900">
+                                                {fieldName}
+                                            </p>
                                             <p className="font-medium text-green-800">
                                                 Kultur: {cropName}
                                             </p>
@@ -458,7 +553,9 @@ export default function TaskFieldCropAssignmentsShow() {
                                                 size={17}
                                                 className="shrink-0 text-gray-400"
                                             />
-                                            <span className="text-gray-700">{seasonLabel}</span>
+                                            <span className="text-gray-700">
+                                                {seasonLabel}
+                                            </span>
                                         </div>
                                     )}
 
@@ -469,7 +566,8 @@ export default function TaskFieldCropAssignmentsShow() {
                                                 className="shrink-0 text-gray-400"
                                             />
                                             <span className="text-gray-700">
-                                                Fläche: {fca.planned_area_hectares} ha
+                                                Fläche:{' '}
+                                                {fca.planned_area_hectares} ha
                                             </span>
                                         </div>
                                     )}
@@ -477,11 +575,15 @@ export default function TaskFieldCropAssignmentsShow() {
                             </div>
 
                             {/* Metadata Card */}
-                            {(assignment.creator?.name || assignment.created_at) && (
+                            {(assignment.creator?.name ||
+                                assignment.created_at) && (
                                 <div className="rounded-2xl border border-green-100 bg-white px-5 py-4 text-xs text-gray-500 shadow-xs">
                                     {assignment.creator?.name && (
                                         <div className="flex items-center gap-2">
-                                            <User size={15} className="text-gray-400" />
+                                            <User
+                                                size={15}
+                                                className="text-gray-400"
+                                            />
                                             <span>
                                                 Erstellt von:{' '}
                                                 <strong className="font-medium text-gray-700">
@@ -494,14 +596,21 @@ export default function TaskFieldCropAssignmentsShow() {
                                     {assignment.created_at && (
                                         <div
                                             className={`flex items-center gap-2 ${
-                                                assignment.creator?.name ? 'mt-2' : ''
+                                                assignment.creator?.name
+                                                    ? 'mt-2'
+                                                    : ''
                                             }`}
                                         >
-                                            <Calendar size={15} className="text-gray-400" />
+                                            <Calendar
+                                                size={15}
+                                                className="text-gray-400"
+                                            />
                                             <span>
                                                 Angelegt am:{' '}
                                                 <strong className="font-medium text-gray-700">
-                                                    {formatDate(assignment.created_at)}
+                                                    {formatDate(
+                                                        assignment.created_at,
+                                                    )}
                                                 </strong>
                                             </span>
                                         </div>

@@ -60,7 +60,9 @@ export default function TaskFieldCropAssignmentsCreate() {
     const { data, setData, post, processing, errors } = useForm({
         task_id: '',
         field_crop_assignment_id: '',
-        status: statuses.includes('planned') ? 'planned' : (statuses[0] ?? 'planned'),
+        status: statuses.includes('planned')
+            ? 'planned'
+            : (statuses[0] ?? 'planned'),
         planned_for: '',
         cost: '',
         notes: '',
@@ -92,7 +94,7 @@ export default function TaskFieldCropAssignmentsCreate() {
                 <div className="mx-auto max-w-3xl">
                     {/* COMPACT HEADER */}
                     <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#14532d] to-[#23803c] px-5 py-5 text-white shadow-sm md:px-7">
-                        <div className="absolute -right-4 -top-8 opacity-10">
+                        <div className="absolute -top-8 -right-4 opacity-10">
                             <Leaf size={145} />
                         </div>
 
@@ -108,7 +110,8 @@ export default function TaskFieldCropAssignmentsCreate() {
                                     </h1>
 
                                     <p className="mt-1 text-xs text-green-100 md:text-sm">
-                                        Planen Sie einen Arbeitseinsatz für ein bestimmtes Feld und eine Kultur
+                                        Planen Sie einen Arbeitseinsatz für ein
+                                        bestimmtes Feld und eine Kultur
                                     </p>
                                 </div>
                             </div>
@@ -138,14 +141,20 @@ export default function TaskFieldCropAssignmentsCreate() {
                                     htmlFor="task_id"
                                     className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-gray-800"
                                 >
-                                    <Sprout size={16} className="text-green-700" />
-                                    Aufgabe <span className="text-red-500">*</span>
+                                    <Sprout
+                                        size={16}
+                                        className="text-green-700"
+                                    />
+                                    Aufgabe{' '}
+                                    <span className="text-red-500">*</span>
                                 </label>
                                 <select
                                     id="task_id"
                                     value={data.task_id}
-                                    onChange={(e) => setData('task_id', e.target.value)}
-                                    className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2.5 text-sm text-gray-900 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20"
+                                    onChange={(e) =>
+                                        setData('task_id', e.target.value)
+                                    }
+                                    className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2.5 text-sm text-gray-900 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none"
                                     required
                                 >
                                     <option value="" disabled>
@@ -154,12 +163,16 @@ export default function TaskFieldCropAssignmentsCreate() {
                                     {tasks.map((task) => (
                                         <option key={task.id} value={task.id}>
                                             {task.title}
-                                            {task.task_type_name ? ` (${task.task_type_name})` : ''}
+                                            {task.task_type_name
+                                                ? ` (${task.task_type_name})`
+                                                : ''}
                                         </option>
                                     ))}
                                 </select>
                                 {errors.task_id && (
-                                    <p className="mt-1 text-xs text-red-600">{errors.task_id}</p>
+                                    <p className="mt-1 text-xs text-red-600">
+                                        {errors.task_id}
+                                    </p>
                                 )}
                             </div>
 
@@ -169,16 +182,23 @@ export default function TaskFieldCropAssignmentsCreate() {
                                     htmlFor="field_crop_assignment_id"
                                     className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-gray-800"
                                 >
-                                    <MapPin size={16} className="text-green-700" />
-                                    Feld & Kultur (Anbauplanung) <span className="text-red-500">*</span>
+                                    <MapPin
+                                        size={16}
+                                        className="text-green-700"
+                                    />
+                                    Feld & Kultur (Anbauplanung){' '}
+                                    <span className="text-red-500">*</span>
                                 </label>
                                 <select
                                     id="field_crop_assignment_id"
                                     value={data.field_crop_assignment_id}
                                     onChange={(e) =>
-                                        setData('field_crop_assignment_id', e.target.value)
+                                        setData(
+                                            'field_crop_assignment_id',
+                                            e.target.value,
+                                        )
                                     }
-                                    className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2.5 text-sm text-gray-900 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20"
+                                    className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2.5 text-sm text-gray-900 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none"
                                     required
                                 >
                                     <option value="" disabled>
@@ -197,7 +217,7 @@ export default function TaskFieldCropAssignmentsCreate() {
                                 )}
                             </div>
 
-                                                        {/* 3. DATE, STATUS & COST GRID */}
+                            {/* 3. DATE, STATUS & COST GRID */}
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                                 {/* Planned Date */}
                                 <div>
@@ -205,15 +225,24 @@ export default function TaskFieldCropAssignmentsCreate() {
                                         htmlFor="planned_for"
                                         className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-gray-800"
                                     >
-                                        <Calendar size={16} className="text-green-700" />
-                                        Geplantes Datum <span className="text-red-500">*</span>
+                                        <Calendar
+                                            size={16}
+                                            className="text-green-700"
+                                        />
+                                        Geplantes Datum{' '}
+                                        <span className="text-red-500">*</span>
                                     </label>
                                     <input
                                         id="planned_for"
                                         type="date"
                                         value={data.planned_for}
-                                        onChange={(e) => setData('planned_for', e.target.value)}
-                                        className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2 text-sm text-gray-900 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20"
+                                        onChange={(e) =>
+                                            setData(
+                                                'planned_for',
+                                                e.target.value,
+                                            )
+                                        }
+                                        className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2 text-sm text-gray-900 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none"
                                         required
                                     />
                                     {errors.planned_for && (
@@ -229,24 +258,33 @@ export default function TaskFieldCropAssignmentsCreate() {
                                         htmlFor="status"
                                         className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-gray-800"
                                     >
-                                        <Tag size={16} className="text-green-700" />
-                                        Status <span className="text-red-500">*</span>
+                                        <Tag
+                                            size={16}
+                                            className="text-green-700"
+                                        />
+                                        Status{' '}
+                                        <span className="text-red-500">*</span>
                                     </label>
                                     <select
                                         id="status"
                                         value={data.status}
-                                        onChange={(e) => setData('status', e.target.value)}
-                                        className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2.5 text-sm text-gray-900 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20"
+                                        onChange={(e) =>
+                                            setData('status', e.target.value)
+                                        }
+                                        className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2.5 text-sm text-gray-900 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none"
                                         required
                                     >
                                         {statuses.map((status) => (
                                             <option key={status} value={status}>
-                                                {STATUS_LABELS[status] || status}
+                                                {STATUS_LABELS[status] ||
+                                                    status}
                                             </option>
                                         ))}
                                     </select>
                                     {errors.status && (
-                                        <p className="mt-1 text-xs text-red-600">{errors.status}</p>
+                                        <p className="mt-1 text-xs text-red-600">
+                                            {errors.status}
+                                        </p>
                                     )}
                                 </div>
 
@@ -256,7 +294,10 @@ export default function TaskFieldCropAssignmentsCreate() {
                                         htmlFor="cost"
                                         className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-gray-800"
                                     >
-                                        <Euro size={16} className="text-green-700" />
+                                        <Euro
+                                            size={16}
+                                            className="text-green-700"
+                                        />
                                         Kosten (€)
                                     </label>
                                     <input
@@ -266,11 +307,15 @@ export default function TaskFieldCropAssignmentsCreate() {
                                         min="0"
                                         placeholder="z. B. 1250.00"
                                         value={data.cost}
-                                        onChange={(e) => setData('cost', e.target.value)}
-                                        className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20"
+                                        onChange={(e) =>
+                                            setData('cost', e.target.value)
+                                        }
+                                        className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] px-3.5 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none"
                                     />
                                     {errors.cost && (
-                                        <p className="mt-1 text-xs text-red-600">{errors.cost}</p>
+                                        <p className="mt-1 text-xs text-red-600">
+                                            {errors.cost}
+                                        </p>
                                     )}
                                 </div>
                             </div>
@@ -281,7 +326,10 @@ export default function TaskFieldCropAssignmentsCreate() {
                                     htmlFor="notes"
                                     className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-gray-800"
                                 >
-                                    <FileText size={16} className="text-green-700" />
+                                    <FileText
+                                        size={16}
+                                        className="text-green-700"
+                                    />
                                     Bemerkungen & Hinweise
                                 </label>
                                 <textarea
@@ -289,11 +337,15 @@ export default function TaskFieldCropAssignmentsCreate() {
                                     rows={3}
                                     placeholder="Optionale Details zur Durchführung, Technik oder Materialmenge..."
                                     value={data.notes}
-                                    onChange={(e) => setData('notes', e.target.value)}
-                                    className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] p-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20"
+                                    onChange={(e) =>
+                                        setData('notes', e.target.value)
+                                    }
+                                    className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] p-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none"
                                 />
                                 {errors.notes && (
-                                    <p className="mt-1 text-xs text-red-600">{errors.notes}</p>
+                                    <p className="mt-1 text-xs text-red-600">
+                                        {errors.notes}
+                                    </p>
                                 )}
                             </div>
                         </div>
@@ -306,7 +358,9 @@ export default function TaskFieldCropAssignmentsCreate() {
                                 variant="outline"
                                 className="w-full border-gray-200 text-gray-700 hover:bg-gray-50 sm:w-auto"
                             >
-                                <Link href="/task-field-crop-assignments">Abbrechen</Link>
+                                <Link href="/task-field-crop-assignments">
+                                    Abbrechen
+                                </Link>
                             </Button>
 
                             <Button
@@ -315,7 +369,9 @@ export default function TaskFieldCropAssignmentsCreate() {
                                 className="w-full bg-green-700 hover:bg-green-800 sm:w-auto"
                             >
                                 <Save size={16} className="mr-1.5" />
-                                {processing ? 'Wird gespeichert...' : 'Aufgabe zuweisen'}
+                                {processing
+                                    ? 'Wird gespeichert...'
+                                    : 'Aufgabe zuweisen'}
                             </Button>
                         </div>
                     </form>

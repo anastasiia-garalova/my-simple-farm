@@ -1,7 +1,13 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -53,7 +59,10 @@ export default function FieldCropAssignmentsShowPage() {
 
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Zuordnungen', href: '/field-crop-assignments' },
-        { title: `Zuordnung ${assignment.id}`, href: `/field-crop-assignments/${assignment.id}` },
+        {
+            title: `Zuordnung ${assignment.id}`,
+            href: `/field-crop-assignments/${assignment.id}`,
+        },
     ];
 
     return (
@@ -66,46 +75,80 @@ export default function FieldCropAssignmentsShowPage() {
                         <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
                                 <CardTitle>Zuordnung {assignment.id}</CardTitle>
-                                <Badge variant="outline">{assignment.status}</Badge>
+                                <Badge variant="outline">
+                                    {assignment.status}
+                                </Badge>
                             </div>
-                            <CardDescription>Detailansicht der Planungszuordnung.</CardDescription>
+                            <CardDescription>
+                                Detailansicht der Planungszuordnung.
+                            </CardDescription>
                         </div>
 
                         <div className="flex gap-2">
-                            <Button asChild variant="outline"><Link href="/field-crop-assignments">Zur Übersicht</Link></Button>
-                            {assignment.can.update && <Button asChild variant="outline"><Link href={`/field-crop-assignments/${assignment.id}/edit`}>Bearbeiten</Link></Button>}
+                            <Button asChild variant="outline">
+                                <Link href="/field-crop-assignments">
+                                    Zur Übersicht
+                                </Link>
+                            </Button>
+                            {assignment.can.update && (
+                                <Button asChild variant="outline">
+                                    <Link
+                                        href={`/field-crop-assignments/${assignment.id}/edit`}
+                                    >
+                                        Bearbeiten
+                                    </Link>
+                                </Button>
+                            )}
                         </div>
                     </CardHeader>
 
                     <CardContent className="space-y-4">
                         {flash?.success && (
-                            <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{flash.success}</div>
+                            <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                                {flash.success}
+                            </div>
                         )}
 
                         <div className="grid gap-4 md:grid-cols-2">
                             <div className="rounded-lg border p-4">
                                 <p className="text-sm font-medium">Feld</p>
-                                <p className="text-sm text-muted-foreground">{assignment.field.name || 'Unbekannt'}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    {assignment.field.name || 'Unbekannt'}
+                                </p>
                             </div>
                             <div className="rounded-lg border p-4">
                                 <p className="text-sm font-medium">Betrieb</p>
-                                <p className="text-sm text-muted-foreground">{assignment.field.farm.name || 'Unbekannt'}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    {assignment.field.farm.name || 'Unbekannt'}
+                                </p>
                             </div>
                             <div className="rounded-lg border p-4">
                                 <p className="text-sm font-medium">Kultur</p>
-                                <p className="text-sm text-muted-foreground">{assignment.crop.name || 'Unbekannt'}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    {assignment.crop.name || 'Unbekannt'}
+                                </p>
                             </div>
                             <div className="rounded-lg border p-4">
                                 <p className="text-sm font-medium">Saison</p>
-                                <p className="text-sm text-muted-foreground">{assignment.season.name || 'Unbekannt'} {assignment.season.year || ''}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    {assignment.season.name || 'Unbekannt'}{' '}
+                                    {assignment.season.year || ''}
+                                </p>
                             </div>
                             <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">Geplante Fläche</p>
-                                <p className="text-sm text-muted-foreground">{assignment.planned_area_hectares} ha</p>
+                                <p className="text-sm font-medium">
+                                    Geplante Fläche
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    {assignment.planned_area_hectares} ha
+                                </p>
                             </div>
                             <div className="rounded-lg border p-4">
                                 <p className="text-sm font-medium">Notizen</p>
-                                <p className="text-sm text-muted-foreground">{assignment.notes || 'Keine Notizen hinterlegt.'}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    {assignment.notes ||
+                                        'Keine Notizen hinterlegt.'}
+                                </p>
                             </div>
                         </div>
                     </CardContent>

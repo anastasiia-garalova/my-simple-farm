@@ -1,7 +1,13 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -48,23 +54,37 @@ export default function CropsShowPage() {
                                 <Badge variant="outline">{crop.category}</Badge>
                                 <Badge variant="outline">{crop.status}</Badge>
                             </div>
-                            <CardDescription>Detailansicht einer Kultur.</CardDescription>
+                            <CardDescription>
+                                Detailansicht einer Kultur.
+                            </CardDescription>
                         </div>
 
                         <div className="flex gap-2">
-                            <Button asChild variant="outline"><Link href="/crops">Zur Übersicht</Link></Button>
-                            {crop.can.update && <Button asChild variant="outline"><Link href={`/crops/${crop.id}/edit`}>Bearbeiten</Link></Button>}
+                            <Button asChild variant="outline">
+                                <Link href="/crops">Zur Übersicht</Link>
+                            </Button>
+                            {crop.can.update && (
+                                <Button asChild variant="outline">
+                                    <Link href={`/crops/${crop.id}/edit`}>
+                                        Bearbeiten
+                                    </Link>
+                                </Button>
+                            )}
                         </div>
                     </CardHeader>
 
                     <CardContent className="space-y-4">
                         {flash?.success && (
-                            <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">{flash.success}</div>
+                            <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                                {flash.success}
+                            </div>
                         )}
 
                         <div className="rounded-lg border p-4">
                             <p className="text-sm font-medium">Notizen</p>
-                            <p className="text-sm text-muted-foreground">{crop.notes || 'Keine Notizen hinterlegt.'}</p>
+                            <p className="text-sm text-muted-foreground">
+                                {crop.notes || 'Keine Notizen hinterlegt.'}
+                            </p>
                         </div>
                     </CardContent>
                 </Card>

@@ -56,9 +56,7 @@ export default function TeamShowPage() {
                         <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
                                 <CardTitle>{team.name}</CardTitle>
-                                <Badge variant="outline">
-                                    {team.status}
-                                </Badge>
+                                <Badge variant="outline">{team.status}</Badge>
                             </div>
                             <CardDescription>
                                 Detailansicht eines Ernte-Teams.
@@ -71,9 +69,7 @@ export default function TeamShowPage() {
                             </Button>
                             {team.can.update && (
                                 <Button asChild variant="outline">
-                                    <Link
-                                        href={`/teams/${team.id}/edit`}
-                                    >
+                                    <Link href={`/teams/${team.id}/edit`}>
                                         Bearbeiten
                                     </Link>
                                 </Button>

@@ -1,7 +1,13 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -44,45 +50,126 @@ export default function FarmsEditPage({ statuses, farm }: FarmEditPageProps) {
                     <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                         <div className="space-y-1">
                             <CardTitle>Betrieb bearbeiten</CardTitle>
-                            <CardDescription>Vorhandene Stammdaten werden aktualisiert.</CardDescription>
+                            <CardDescription>
+                                Vorhandene Stammdaten werden aktualisiert.
+                            </CardDescription>
                         </div>
 
                         <Button asChild variant="outline">
-                            <Link href={`/farms/${farm.id}`}>Zur Detailseite</Link>
+                            <Link href={`/farms/${farm.id}`}>
+                                Zur Detailseite
+                            </Link>
                         </Button>
                     </CardHeader>
 
                     <CardContent>
                         <form onSubmit={submit} className="space-y-4">
                             <div className="space-y-2">
-                                <label htmlFor="name" className="text-sm font-medium">Name</label>
-                                <input id="name" value={form.data.name} onChange={(event) => form.setData('name', event.target.value)} className="w-full rounded-md border px-3 py-2" />
-                                {form.errors.name && <p className="text-sm text-red-600">{form.errors.name}</p>}
+                                <label
+                                    htmlFor="name"
+                                    className="text-sm font-medium"
+                                >
+                                    Name
+                                </label>
+                                <input
+                                    id="name"
+                                    value={form.data.name}
+                                    onChange={(event) =>
+                                        form.setData('name', event.target.value)
+                                    }
+                                    className="w-full rounded-md border px-3 py-2"
+                                />
+                                {form.errors.name && (
+                                    <p className="text-sm text-red-600">
+                                        {form.errors.name}
+                                    </p>
+                                )}
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="location" className="text-sm font-medium">Standort</label>
-                                <input id="location" value={form.data.location} onChange={(event) => form.setData('location', event.target.value)} className="w-full rounded-md border px-3 py-2" />
-                                {form.errors.location && <p className="text-sm text-red-600">{form.errors.location}</p>}
+                                <label
+                                    htmlFor="location"
+                                    className="text-sm font-medium"
+                                >
+                                    Standort
+                                </label>
+                                <input
+                                    id="location"
+                                    value={form.data.location}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'location',
+                                            event.target.value,
+                                        )
+                                    }
+                                    className="w-full rounded-md border px-3 py-2"
+                                />
+                                {form.errors.location && (
+                                    <p className="text-sm text-red-600">
+                                        {form.errors.location}
+                                    </p>
+                                )}
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="contact_person" className="text-sm font-medium">Kontaktperson</label>
-                                <input id="contact_person" value={form.data.contact_person} onChange={(event) => form.setData('contact_person', event.target.value)} className="w-full rounded-md border px-3 py-2" />
-                                {form.errors.contact_person && <p className="text-sm text-red-600">{form.errors.contact_person}</p>}
+                                <label
+                                    htmlFor="contact_person"
+                                    className="text-sm font-medium"
+                                >
+                                    Kontaktperson
+                                </label>
+                                <input
+                                    id="contact_person"
+                                    value={form.data.contact_person}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'contact_person',
+                                            event.target.value,
+                                        )
+                                    }
+                                    className="w-full rounded-md border px-3 py-2"
+                                />
+                                {form.errors.contact_person && (
+                                    <p className="text-sm text-red-600">
+                                        {form.errors.contact_person}
+                                    </p>
+                                )}
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="status" className="text-sm font-medium">Status</label>
-                                <select id="status" value={form.data.status} onChange={(event) => form.setData('status', event.target.value)} className="w-full rounded-md border px-3 py-2">
+                                <label
+                                    htmlFor="status"
+                                    className="text-sm font-medium"
+                                >
+                                    Status
+                                </label>
+                                <select
+                                    id="status"
+                                    value={form.data.status}
+                                    onChange={(event) =>
+                                        form.setData(
+                                            'status',
+                                            event.target.value,
+                                        )
+                                    }
+                                    className="w-full rounded-md border px-3 py-2"
+                                >
                                     {statuses.map((status) => (
-                                        <option key={status} value={status}>{status}</option>
+                                        <option key={status} value={status}>
+                                            {status}
+                                        </option>
                                     ))}
                                 </select>
-                                {form.errors.status && <p className="text-sm text-red-600">{form.errors.status}</p>}
+                                {form.errors.status && (
+                                    <p className="text-sm text-red-600">
+                                        {form.errors.status}
+                                    </p>
+                                )}
                             </div>
 
-                            <Button type="submit" disabled={form.processing}>Änderungen speichern</Button>
+                            <Button type="submit" disabled={form.processing}>
+                                Änderungen speichern
+                            </Button>
                         </form>
                     </CardContent>
                 </Card>

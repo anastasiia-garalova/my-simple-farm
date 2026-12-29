@@ -1,7 +1,13 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -29,16 +35,14 @@ type TeamEntry = {
 };
 
 type TeamsIndexPageProps = {
-    teams:  TeamEntry[];
+    teams: TeamEntry[];
     statuses: string[];
     flash?: {
         success?: string;
     };
 };
 
-const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Teams', href: '/teams' },
-];
+const breadcrumbs: BreadcrumbItem[] = [{ title: 'Teams', href: '/teams' }];
 
 export default function TeamsIndexPage() {
     const { teams, flash } = usePage<TeamsIndexPageProps>().props;
@@ -52,7 +56,10 @@ export default function TeamsIndexPage() {
                     <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                         <div className="space-y-1">
                             <CardTitle>Teams</CardTitle>
-                            <CardDescription>Verwaltung aller Teams mit Status- und Mitgliederübersicht.</CardDescription>
+                            <CardDescription>
+                                Verwaltung aller Teams mit Status- und
+                                Mitgliederübersicht.
+                            </CardDescription>
                         </div>
 
                         <Button asChild>
@@ -80,31 +87,55 @@ export default function TeamsIndexPage() {
                                     >
                                         <div className="space-y-3">
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <h3 className="font-semibold">{team.name}</h3>
-                                                <Badge variant="outline">{team.status}</Badge>
+                                                <h3 className="font-semibold">
+                                                    {team.name}
+                                                </h3>
+                                                <Badge variant="outline">
+                                                    {team.status}
+                                                </Badge>
                                             </div>
 
                                             <div className="text-sm text-muted-foreground">
-                                                <p>Leitung: {team.lead_person}</p>
                                                 <p>
-                                                    Mitglieder:{' '}
-                                                    {team.members.map((m) => m.name).join(', ') || 'Keine'}
+                                                    Leitung: {team.lead_person}
                                                 </p>
                                                 <p>
-                                                    Erstellt von: {team.creator.name || 'Unbekannt'}
+                                                    Mitglieder:{' '}
+                                                    {team.members
+                                                        .map((m) => m.name)
+                                                        .join(', ') || 'Keine'}
+                                                </p>
+                                                <p>
+                                                    Erstellt von:{' '}
+                                                    {team.creator.name ||
+                                                        'Unbekannt'}
                                                 </p>
                                             </div>
                                         </div>
 
                                         <div className="flex gap-2">
                                             {team.can.view && (
-                                                <Button asChild variant="outline">
-                                                    <Link href={`/teams/${team.id}`}>Details</Link>
+                                                <Button
+                                                    asChild
+                                                    variant="outline"
+                                                >
+                                                    <Link
+                                                        href={`/teams/${team.id}`}
+                                                    >
+                                                        Details
+                                                    </Link>
                                                 </Button>
                                             )}
                                             {team.can.update && (
-                                                <Button asChild variant="outline">
-                                                    <Link href={`/teams/${team.id}/edit`}>Bearbeiten</Link>
+                                                <Button
+                                                    asChild
+                                                    variant="outline"
+                                                >
+                                                    <Link
+                                                        href={`/teams/${team.id}/edit`}
+                                                    >
+                                                        Bearbeiten
+                                                    </Link>
                                                 </Button>
                                             )}
                                         </div>

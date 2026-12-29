@@ -1,7 +1,13 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -47,7 +53,9 @@ export default function FarmsShowPage() {
                                 <CardTitle>{farm.name}</CardTitle>
                                 <Badge variant="outline">{farm.status}</Badge>
                             </div>
-                            <CardDescription>Detailansicht eines Betriebs.</CardDescription>
+                            <CardDescription>
+                                Detailansicht eines Betriebs.
+                            </CardDescription>
                         </div>
 
                         <div className="flex gap-2">
@@ -57,7 +65,9 @@ export default function FarmsShowPage() {
 
                             {farm.can.update && (
                                 <Button asChild variant="outline">
-                                    <Link href={`/farms/${farm.id}/edit`}>Bearbeiten</Link>
+                                    <Link href={`/farms/${farm.id}/edit`}>
+                                        Bearbeiten
+                                    </Link>
                                 </Button>
                             )}
                         </div>
@@ -73,22 +83,36 @@ export default function FarmsShowPage() {
                         <div className="grid gap-4 md:grid-cols-2">
                             <div className="rounded-lg border p-4">
                                 <p className="text-sm font-medium">Standort</p>
-                                <p className="text-sm text-muted-foreground">{farm.location}</p>
+                                <p className="text-sm text-muted-foreground">
+                                    {farm.location}
+                                </p>
                             </div>
 
                             <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">Kontaktperson</p>
-                                <p className="text-sm text-muted-foreground">{farm.contact_person || 'Keine Angabe'}</p>
+                                <p className="text-sm font-medium">
+                                    Kontaktperson
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    {farm.contact_person || 'Keine Angabe'}
+                                </p>
                             </div>
 
                             <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">Erstellt von</p>
-                                <p className="text-sm text-muted-foreground">{farm.creator.name || 'Unbekannt'}</p>
+                                <p className="text-sm font-medium">
+                                    Erstellt von
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    {farm.creator.name || 'Unbekannt'}
+                                </p>
                             </div>
 
                             <div className="rounded-lg border p-4">
-                                <p className="text-sm font-medium">Angelegt am</p>
-                                <p className="text-sm text-muted-foreground">{farm.created_at || 'Unbekannt'}</p>
+                                <p className="text-sm font-medium">
+                                    Angelegt am
+                                </p>
+                                <p className="text-sm text-muted-foreground">
+                                    {farm.created_at || 'Unbekannt'}
+                                </p>
                             </div>
                         </div>
                     </CardContent>

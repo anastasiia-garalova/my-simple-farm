@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     ClipboardList,
@@ -22,13 +21,19 @@ import {
     Building2,
     X,
 } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
 
-type AssignmentStatus = 'planned' | 'in_progress' | 'completed' | 'cancelled' | string;
+type AssignmentStatus =
+    | 'planned'
+    | 'in_progress'
+    | 'completed'
+    | 'cancelled'
+    | string;
 
 type AssignmentItem = {
     id: number;
@@ -160,15 +165,41 @@ function getTaskStyle(type?: string | null) {
 function getFallbackIcon(type?: string | null) {
     const value = type?.toLowerCase() ?? '';
 
-    if (value.includes('ernte') || value.includes('uborka')) return Wheat;
-    if (value.includes('bewässer') || value.includes('wasser')) return Droplets;
-    if (value.includes('düng') || value.includes('udobren')) return FlaskConical;
-    if (value.includes('unkraut') || value.includes('sornyak')) return Bug;
-    if (value.includes('aussaat') || value.includes('posev')) return Sprout;
-    if (value.includes('hand') || value.includes('manuell')) return Hand;
-    if (value.includes('mähen')) return Scissors;
-    if (value.includes('pflanz')) return Flower2;
-    if (value.includes('boden') || value.includes('vspash')) return Shovel;
+    if (value.includes('ernte') || value.includes('uborka')) {
+return Wheat;
+}
+
+    if (value.includes('bewässer') || value.includes('wasser')) {
+return Droplets;
+}
+
+    if (value.includes('düng') || value.includes('udobren')) {
+return FlaskConical;
+}
+
+    if (value.includes('unkraut') || value.includes('sornyak')) {
+return Bug;
+}
+
+    if (value.includes('aussaat') || value.includes('posev')) {
+return Sprout;
+}
+
+    if (value.includes('hand') || value.includes('manuell')) {
+return Hand;
+}
+
+    if (value.includes('mähen')) {
+return Scissors;
+}
+
+    if (value.includes('pflanz')) {
+return Flower2;
+}
+
+    if (value.includes('boden') || value.includes('vspash')) {
+return Shovel;
+}
 
     return Tractor;
 }
@@ -180,22 +211,26 @@ const STATUS_CONFIG: Record<
 > = {
     planned: {
         label: 'Geplant',
-        badgeClass: 'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-100',
+        badgeClass:
+            'bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-100',
         dotClass: 'bg-blue-600',
     },
     in_progress: {
         label: 'In Arbeit',
-        badgeClass: 'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-100',
+        badgeClass:
+            'bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-100',
         dotClass: 'bg-amber-500',
     },
     completed: {
         label: 'Abgeschlossen',
-        badgeClass: 'bg-green-100 text-green-800 border-green-200 hover:bg-green-100',
+        badgeClass:
+            'bg-green-100 text-green-800 border-green-200 hover:bg-green-100',
         dotClass: 'bg-green-600',
     },
     cancelled: {
         label: 'Storniert',
-        badgeClass: 'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-100',
+        badgeClass:
+            'bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-100',
         dotClass: 'bg-gray-400',
     },
 };
@@ -208,17 +243,31 @@ const TABS = [
 ];
 
 function formatDate(dateString: string | null): string {
-    if (!dateString) return 'Ohne Datum';
+    if (!dateString) {
+return 'Ohne Datum';
+}
+
     const parts = dateString.split('-');
-    if (parts.length !== 3) return dateString;
+
+    if (parts.length !== 3) {
+return dateString;
+}
+
     const [year, month, day] = parts;
+
     return `${day}.${month}.${year}`;
 }
 
 function formatCost(cost: number | string | null): string {
-    if (cost === null || cost === undefined || cost === '') return '—';
+    if (cost === null || cost === undefined || cost === '') {
+return '—';
+}
+
     const num = typeof cost === 'string' ? parseFloat(cost) : cost;
-    if (isNaN(num)) return '—';
+
+    if (isNaN(num)) {
+return '—';
+}
 
     return (
         new Intl.NumberFormat('de-DE', {
@@ -242,10 +291,13 @@ export default function TaskFieldCropAssignmentsIndex() {
 
         assignments.forEach((item) => {
             const farm = item.field_crop_assignment?.field?.farm;
+
             if (farm?.id && farm?.name) {
                 farmMap.set(farm.id, farm.name);
             }
+
             const season = item.field_crop_assignment?.season;
+
             if (season?.id) {
                 const label = season.name
                     ? `${season.name} (${season.year})`
@@ -271,6 +323,7 @@ export default function TaskFieldCropAssignmentsIndex() {
         assignments.forEach((item) => {
             counts[item.status] = (counts[item.status] || 0) + 1;
         });
+
         return counts;
     }, [assignments]);
 
@@ -282,14 +335,16 @@ export default function TaskFieldCropAssignmentsIndex() {
 
             if (
                 selectedFarmId !== 'all' &&
-                String(item.field_crop_assignment?.field?.farm?.id) !== selectedFarmId
+                String(item.field_crop_assignment?.field?.farm?.id) !==
+                    selectedFarmId
             ) {
                 return false;
             }
 
             if (
                 selectedSeasonId !== 'all' &&
-                String(item.field_crop_assignment?.season?.id) !== selectedSeasonId
+                String(item.field_crop_assignment?.season?.id) !==
+                    selectedSeasonId
             ) {
                 return false;
             }
@@ -297,9 +352,13 @@ export default function TaskFieldCropAssignmentsIndex() {
             if (searchQuery.trim() !== '') {
                 const q = searchQuery.toLowerCase().trim();
                 const title = item.task?.title?.toLowerCase() || '';
-                const typeName = item.task?.task_type?.name?.toLowerCase() || '';
-                const fieldName = item.field_crop_assignment?.field?.name?.toLowerCase() || '';
-                const cropName = item.field_crop_assignment?.crop?.name?.toLowerCase() || '';
+                const typeName =
+                    item.task?.task_type?.name?.toLowerCase() || '';
+                const fieldName =
+                    item.field_crop_assignment?.field?.name?.toLowerCase() ||
+                    '';
+                const cropName =
+                    item.field_crop_assignment?.crop?.name?.toLowerCase() || '';
 
                 if (
                     !title.includes(q) &&
@@ -313,7 +372,13 @@ export default function TaskFieldCropAssignmentsIndex() {
 
             return true;
         });
-    }, [assignments, activeStatus, selectedFarmId, selectedSeasonId, searchQuery]);
+    }, [
+        assignments,
+        activeStatus,
+        selectedFarmId,
+        selectedSeasonId,
+        searchQuery,
+    ]);
 
     const hasActiveFilters =
         searchQuery !== '' ||
@@ -329,7 +394,11 @@ export default function TaskFieldCropAssignmentsIndex() {
     };
 
     const handleDelete = (id: number, title?: string) => {
-        if (confirm(`Möchten Sie die zugewiesene Aufgabe „${title || 'Unbenannt'}“ wirklich löschen?`)) {
+        if (
+            confirm(
+                `Möchten Sie die zugewiesene Aufgabe „${title || 'Unbenannt'}“ wirklich löschen?`,
+            )
+        ) {
             router.delete(`/task-field-crop-assignments/${id}`, {
                 preserveScroll: true,
             });
@@ -343,7 +412,7 @@ export default function TaskFieldCropAssignmentsIndex() {
             <div className="min-h-full bg-[#f7f9f4] p-4 md:p-6">
                 {/* COMPACT HEADER */}
                 <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-[#14532d] to-[#23803c] px-5 py-5 text-white shadow-sm md:px-7">
-                    <div className="absolute -right-4 -top-8 opacity-10">
+                    <div className="absolute -top-8 -right-4 opacity-10">
                         <Leaf size={145} />
                     </div>
 
@@ -359,7 +428,8 @@ export default function TaskFieldCropAssignmentsIndex() {
                                 </h1>
 
                                 <p className="mt-1 text-xs text-green-100 md:text-sm">
-                                    Operative Übersicht der Feldarbeiten, Termine und Kosten
+                                    Operative Übersicht der Feldarbeiten,
+                                    Termine und Kosten
                                 </p>
                             </div>
                         </div>
@@ -379,14 +449,12 @@ export default function TaskFieldCropAssignmentsIndex() {
                         </h2>
 
                         <p className="mt-1 text-sm text-gray-500">
-                            Filtern Sie nach Status, Betrieb oder Saison, um Arbeiten schnell zu finden.
+                            Filtern Sie nach Status, Betrieb oder Saison, um
+                            Arbeiten schnell zu finden.
                         </p>
                     </div>
 
-                    <Button
-                        asChild
-                        className="bg-green-700 hover:bg-green-800"
-                    >
+                    <Button asChild className="bg-green-700 hover:bg-green-800">
                         <Link href="/task-field-crop-assignments/create">
                             <Plus size={17} />
                             Aufgabe zuweisen
@@ -411,6 +479,7 @@ export default function TaskFieldCropAssignmentsIndex() {
                         {TABS.map((tab) => {
                             const isActive = activeStatus === tab.id;
                             const count = statusCounts[tab.id] || 0;
+
                             return (
                                 <button
                                     key={tab.id}
@@ -443,20 +512,20 @@ export default function TaskFieldCropAssignmentsIndex() {
                         <div className="relative flex-1 sm:w-56">
                             <Search
                                 size={16}
-                                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
                             />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Aufgabe, Feld, Kultur..."
-                                className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] py-1.5 pl-9 pr-8 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20"
+                                className="w-full rounded-xl border border-gray-200 bg-[#f7f9f4] py-1.5 pr-8 pl-9 text-sm text-gray-900 placeholder:text-gray-400 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none"
                             />
                             {searchQuery && (
                                 <button
                                     type="button"
                                     onClick={() => setSearchQuery('')}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                                    className="absolute top-1/2 right-2.5 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                                 >
                                     <X size={14} />
                                 </button>
@@ -467,13 +536,15 @@ export default function TaskFieldCropAssignmentsIndex() {
                         <div className="relative">
                             <Building2
                                 size={15}
-                                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
                             />
                             <select
                                 value={selectedFarmId}
-                                onChange={(e) => setSelectedFarmId(e.target.value)}
+                                onChange={(e) =>
+                                    setSelectedFarmId(e.target.value)
+                                }
                                 aria-label="Betrieb filtern"
-                                className="w-full cursor-pointer rounded-xl border border-gray-200 bg-[#f7f9f4] py-1.5 pl-8 pr-7 text-sm text-gray-700 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20 sm:w-44"
+                                className="w-full cursor-pointer rounded-xl border border-gray-200 bg-[#f7f9f4] py-1.5 pr-7 pl-8 text-sm text-gray-700 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none sm:w-44"
                             >
                                 <option value="all">Alle Betriebe</option>
                                 {farms.map((farm) => (
@@ -488,13 +559,15 @@ export default function TaskFieldCropAssignmentsIndex() {
                         <div className="relative">
                             <Calendar
                                 size={15}
-                                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
                             />
                             <select
                                 value={selectedSeasonId}
-                                        onChange={(e) => setSelectedSeasonId(e.target.value)}
+                                onChange={(e) =>
+                                    setSelectedSeasonId(e.target.value)
+                                }
                                 aria-label="Saison filtern"
-                                className="w-full cursor-pointer rounded-xl border border-gray-200 bg-[#f7f9f4] py-1.5 pl-8 pr-7 text-sm text-gray-700 focus:border-green-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-green-600/20 sm:w-40"
+                                className="w-full cursor-pointer rounded-xl border border-gray-200 bg-[#f7f9f4] py-1.5 pr-7 pl-8 text-sm text-gray-700 focus:border-green-600 focus:bg-white focus:ring-2 focus:ring-green-600/20 focus:outline-none sm:w-40"
                             >
                                 <option value="all">Alle Saisons</option>
                                 {seasons.map((season) => (
@@ -563,12 +636,16 @@ export default function TaskFieldCropAssignmentsIndex() {
                         {/* DESKTOP VIEW: STRUCTURED TABLE GRID */}
                         <div className="hidden overflow-hidden rounded-2xl border border-green-100 bg-white shadow-xs md:block">
                             {/* Header Row */}
-                            <div className="grid grid-cols-12 items-center gap-4 border-b border-gray-100 bg-[#f7f9f4]/80 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            <div className="grid grid-cols-12 items-center gap-4 border-b border-gray-100 bg-[#f7f9f4]/80 px-5 py-3 text-xs font-semibold tracking-wider text-gray-500 uppercase">
                                 <div className="col-span-2">Datum & Status</div>
                                 <div className="col-span-4">Aufgabe</div>
                                 <div className="col-span-3">Feld & Kultur</div>
-                                <div className="col-span-2 text-right">Kosten</div>
-                                <div className="col-span-1 text-right">Aktionen</div>
+                                <div className="col-span-2 text-right">
+                                    Kosten
+                                </div>
+                                <div className="col-span-1 text-right">
+                                    Aktionen
+                                </div>
                             </div>
 
                             {/* Data Rows */}
@@ -578,19 +655,30 @@ export default function TaskFieldCropAssignmentsIndex() {
                                     const style = getTaskStyle(typeName);
                                     const TaskIcon = getFallbackIcon(typeName);
 
-                                    const statusInfo = STATUS_CONFIG[item.status] || {
+                                    const statusInfo = STATUS_CONFIG[
+                                        item.status
+                                    ] || {
                                         label: item.status,
-                                        badgeClass: 'bg-gray-100 text-gray-700 border-gray-200',
+                                        badgeClass:
+                                            'bg-gray-100 text-gray-700 border-gray-200',
                                         dotClass: 'bg-gray-500',
                                     };
 
                                     const fieldName =
-                                        item.field_crop_assignment?.field?.name || 'Ohne Feld';
+                                        item.field_crop_assignment?.field
+                                            ?.name || 'Ohne Feld';
                                     const cropName =
-                                        item.field_crop_assignment?.crop?.name || 'Ohne Kultur';
-                                    const farmName = item.field_crop_assignment?.field?.farm?.name;
-                                    const seasonYear = item.field_crop_assignment?.season?.year;
-                                    const seasonName = item.field_crop_assignment?.season?.name;
+                                        item.field_crop_assignment?.crop
+                                            ?.name || 'Ohne Kultur';
+                                    const farmName =
+                                        item.field_crop_assignment?.field?.farm
+                                            ?.name;
+                                    const seasonYear =
+                                        item.field_crop_assignment?.season
+                                            ?.year;
+                                    const seasonName =
+                                        item.field_crop_assignment?.season
+                                            ?.name;
 
                                     return (
                                         <div
@@ -600,7 +688,9 @@ export default function TaskFieldCropAssignmentsIndex() {
                                             {/* Col 1: Date & Status */}
                                             <div className="col-span-2 flex flex-col items-start gap-1.5">
                                                 <span className="text-sm font-bold text-gray-900">
-                                                    {formatDate(item.planned_for)}
+                                                    {formatDate(
+                                                        item.planned_for,
+                                                    )}
                                                 </span>
                                                 <Badge
                                                     variant="outline"
@@ -614,10 +704,12 @@ export default function TaskFieldCropAssignmentsIndex() {
                                             </div>
 
                                             {/* Col 2: Task (40x40 thumbnail + bold title + gray type) */}
-                                            <div className="col-span-4 flex items-center gap-3 min-w-0">
+                                            <div className="col-span-4 flex min-w-0 items-center gap-3">
                                                 {item.task?.image_url ? (
                                                     <img
-                                                        src={item.task.image_url}
+                                                        src={
+                                                            item.task.image_url
+                                                        }
                                                         alt={item.task.title}
                                                         className="h-10 w-10 shrink-0 rounded-lg border border-gray-200 object-cover"
                                                     />
@@ -631,27 +723,38 @@ export default function TaskFieldCropAssignmentsIndex() {
 
                                                 <div className="min-w-0">
                                                     <div className="truncate font-semibold text-gray-900">
-                                                        {item.task?.title || 'Unbenannte Aufgabe'}
+                                                        {item.task?.title ||
+                                                            'Unbenannte Aufgabe'}
                                                     </div>
                                                     <div className="truncate text-xs text-gray-500">
-                                                        {typeName || 'Allgemeine Arbeit'}
+                                                        {typeName ||
+                                                            'Allgemeine Arbeit'}
                                                     </div>
                                                 </div>
                                             </div>
 
-                                                                                        {/* Col 3: Field & Crop Context */}
+                                            {/* Col 3: Field & Crop Context */}
                                             <div className="col-span-3 min-w-0">
                                                 <div className="truncate text-sm font-medium text-gray-900">
                                                     {fieldName}{' '}
-                                                    <span className="text-gray-400">•</span>{' '}
-                                                    <span className="text-green-800">{cropName}</span>
+                                                    <span className="text-gray-400">
+                                                        •
+                                                    </span>{' '}
+                                                    <span className="text-green-800">
+                                                        {cropName}
+                                                    </span>
                                                 </div>
                                                 <div className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-gray-500">
-                                                    {farmName && <span>{farmName}</span>}
-                                                    {farmName && (seasonName || seasonYear) && (
-                                                        <span>•</span>
+                                                    {farmName && (
+                                                        <span>{farmName}</span>
                                                     )}
-                                                    {(seasonName || seasonYear) && (
+                                                    {farmName &&
+                                                        (seasonName ||
+                                                            seasonYear) && (
+                                                            <span>•</span>
+                                                        )}
+                                                    {(seasonName ||
+                                                        seasonYear) && (
                                                         <span>
                                                             {seasonName
                                                                 ? `${seasonName} ${seasonYear}`
@@ -700,7 +803,11 @@ export default function TaskFieldCropAssignmentsIndex() {
                                                     <button
                                                         type="button"
                                                         onClick={() =>
-                                                            handleDelete(item.id, item.task?.title)
+                                                            handleDelete(
+                                                                item.id,
+                                                                item.task
+                                                                    ?.title,
+                                                            )
                                                         }
                                                         title="Löschen"
                                                         className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-red-100 hover:text-red-700"
@@ -722,19 +829,28 @@ export default function TaskFieldCropAssignmentsIndex() {
                                 const style = getTaskStyle(typeName);
                                 const TaskIcon = getFallbackIcon(typeName);
 
-                                const statusInfo = STATUS_CONFIG[item.status] || {
+                                const statusInfo = STATUS_CONFIG[
+                                    item.status
+                                ] || {
                                     label: item.status,
-                                    badgeClass: 'bg-gray-100 text-gray-700 border-gray-200',
+                                    badgeClass:
+                                        'bg-gray-100 text-gray-700 border-gray-200',
                                     dotClass: 'bg-gray-500',
                                 };
 
                                 const fieldName =
-                                    item.field_crop_assignment?.field?.name || 'Ohne Feld';
+                                    item.field_crop_assignment?.field?.name ||
+                                    'Ohne Feld';
                                 const cropName =
-                                    item.field_crop_assignment?.crop?.name || 'Ohne Kultur';
-                                const farmName = item.field_crop_assignment?.field?.farm?.name;
-                                const seasonYear = item.field_crop_assignment?.season?.year;
-                                const seasonName = item.field_crop_assignment?.season?.name;
+                                    item.field_crop_assignment?.crop?.name ||
+                                    'Ohne Kultur';
+                                const farmName =
+                                    item.field_crop_assignment?.field?.farm
+                                        ?.name;
+                                const seasonYear =
+                                    item.field_crop_assignment?.season?.year;
+                                const seasonName =
+                                    item.field_crop_assignment?.season?.name;
 
                                 return (
                                     <div
@@ -745,7 +861,9 @@ export default function TaskFieldCropAssignmentsIndex() {
                                         <div className="mb-3 flex items-center justify-between border-b border-gray-100 pb-2.5">
                                             <div className="flex items-center gap-2">
                                                 <span className="text-sm font-bold text-gray-900">
-                                                    {formatDate(item.planned_for)}
+                                                    {formatDate(
+                                                        item.planned_for,
+                                                    )}
                                                 </span>
                                                 <Badge
                                                     variant="outline"
@@ -769,7 +887,7 @@ export default function TaskFieldCropAssignmentsIndex() {
                                             </span>
                                         </div>
 
-                                                                                {/* Middle: Task */}
+                                        {/* Middle: Task */}
                                         <div className="mb-3 flex items-center gap-3">
                                             {item.task?.image_url ? (
                                                 <img
@@ -787,10 +905,12 @@ export default function TaskFieldCropAssignmentsIndex() {
 
                                             <div className="min-w-0">
                                                 <div className="truncate font-semibold text-gray-900">
-                                                    {item.task?.title || 'Unbenannte Aufgabe'}
+                                                    {item.task?.title ||
+                                                        'Unbenannte Aufgabe'}
                                                 </div>
                                                 <div className="truncate text-xs text-gray-500">
-                                                    {typeName || 'Allgemeine Arbeit'}
+                                                    {typeName ||
+                                                        'Allgemeine Arbeit'}
                                                 </div>
                                             </div>
                                         </div>
@@ -798,14 +918,23 @@ export default function TaskFieldCropAssignmentsIndex() {
                                         {/* Context: Field, Crop, Farm, Season */}
                                         <div className="mb-3 rounded-xl bg-[#f7f9f4] px-3 py-2 text-xs">
                                             <div className="font-medium text-gray-900">
-                                                {fieldName} <span className="text-gray-400">•</span>{' '}
-                                                <span className="text-green-800">{cropName}</span>
+                                                {fieldName}{' '}
+                                                <span className="text-gray-400">
+                                                    •
+                                                </span>{' '}
+                                                <span className="text-green-800">
+                                                    {cropName}
+                                                </span>
                                             </div>
                                             <div className="mt-0.5 text-gray-500">
-                                                {farmName && <span>{farmName}</span>}
-                                                {farmName && (seasonName || seasonYear) && (
-                                                    <span> • </span>
+                                                {farmName && (
+                                                    <span>{farmName}</span>
                                                 )}
+                                                {farmName &&
+                                                    (seasonName ||
+                                                        seasonYear) && (
+                                                        <span> • </span>
+                                                    )}
                                                 {(seasonName || seasonYear) && (
                                                     <span>
                                                         {seasonName
@@ -842,7 +971,10 @@ export default function TaskFieldCropAssignmentsIndex() {
                                                 <button
                                                     type="button"
                                                     onClick={() =>
-                                                        handleDelete(item.id, item.task?.title)
+                                                        handleDelete(
+                                                            item.id,
+                                                            item.task?.title,
+                                                        )
                                                     }
                                                     className="rounded-lg bg-red-50 p-2 text-red-700 transition-colors hover:bg-red-100"
                                                     title="Löschen"

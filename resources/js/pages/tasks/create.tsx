@@ -38,7 +38,9 @@ export default function TaskCreatePage() {
                     onSubmit={submit}
                     className="mx-auto max-w-2xl space-y-4 rounded-2xl border border-green-200 bg-white p-5 shadow-sm md:p-6"
                 >
-                    <h1 className="text-xl font-bold text-gray-900">Neue Aufgabe erstellen</h1>
+                    <h1 className="text-xl font-bold text-gray-900">
+                        Neue Aufgabe erstellen
+                    </h1>
 
                     <label className="block text-sm font-medium text-gray-700">
                         Titel
@@ -48,7 +50,9 @@ export default function TaskCreatePage() {
                             onChange={(e) => setData('title', e.target.value)}
                             required
                         />
-                        {errors.title && <span className="text-red-600">{errors.title}</span>}
+                        {errors.title && (
+                            <span className="text-red-600">{errors.title}</span>
+                        )}
                     </label>
 
                     <label className="block text-sm font-medium text-gray-700">
@@ -56,7 +60,9 @@ export default function TaskCreatePage() {
                         <select
                             className={field}
                             value={data.task_type_id}
-                            onChange={(e) => setData('task_type_id', e.target.value)}
+                            onChange={(e) =>
+                                setData('task_type_id', e.target.value)
+                            }
                             required
                         >
                             <option value="">Bitte wählen</option>
@@ -66,7 +72,11 @@ export default function TaskCreatePage() {
                                 </option>
                             ))}
                         </select>
-                        {errors.task_type_id && <span className="text-red-600">{errors.task_type_id}</span>}
+                        {errors.task_type_id && (
+                            <span className="text-red-600">
+                                {errors.task_type_id}
+                            </span>
+                        )}
                     </label>
 
                     <label className="block text-sm font-medium text-gray-700">
@@ -77,14 +87,20 @@ export default function TaskCreatePage() {
                             value={data.notes}
                             onChange={(e) => setData('notes', e.target.value)}
                         />
-                        {errors.notes && <span className="text-red-600">{errors.notes}</span>}
+                        {errors.notes && (
+                            <span className="text-red-600">{errors.notes}</span>
+                        )}
                     </label>
 
                     <div className="flex justify-end gap-2">
                         <Button asChild variant="outline">
                             <Link href="/tasks">Abbrechen</Link>
                         </Button>
-                        <Button type="submit" disabled={processing} className="bg-green-700 hover:bg-green-800">
+                        <Button
+                            type="submit"
+                            disabled={processing}
+                            className="bg-green-700 hover:bg-green-800"
+                        >
                             Aufgabe speichern
                         </Button>
                     </div>

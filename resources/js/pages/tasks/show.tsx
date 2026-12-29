@@ -41,7 +41,11 @@ export default function TaskShowPage() {
                         </Button>
 
                         {can?.update && (
-                            <Button asChild size="sm" className="bg-green-700 hover:bg-green-800">
+                            <Button
+                                asChild
+                                size="sm"
+                                className="bg-green-700 hover:bg-green-800"
+                            >
                                 <Link href={`/tasks/${task.id}/edit`}>
                                     <Pencil size={15} />
                                     Bearbeiten
@@ -58,7 +62,11 @@ export default function TaskShowPage() {
 
                     <article className="overflow-hidden rounded-2xl border border-green-200 bg-white shadow-sm">
                         {task.image_url ? (
-                            <img src={task.image_url} alt={task.title} className="h-64 w-full object-cover" />
+                            <img
+                                src={task.image_url}
+                                alt={task.title}
+                                className="h-64 w-full object-cover"
+                            />
                         ) : (
                             <div className="flex h-32 items-center justify-center bg-green-50 text-green-700">
                                 <Sprout size={48} strokeWidth={1.4} />
@@ -67,7 +75,9 @@ export default function TaskShowPage() {
 
                         <div className="p-5 md:p-6">
                             <div className="flex flex-wrap items-center gap-2">
-                                <h1 className="text-2xl font-bold break-words text-gray-900">{task.title}</h1>
+                                <h1 className="text-2xl font-bold break-words text-gray-900">
+                                    {task.title}
+                                </h1>
                                 {task.task_type && (
                                     <Badge className="border-0 bg-green-100 px-3 py-1 text-green-800">
                                         {task.task_type}
@@ -80,7 +90,8 @@ export default function TaskShowPage() {
                             </p>
 
                             <p className="mt-5 border-t border-gray-100 pt-3 text-xs text-gray-500">
-                                Aufgabe #{task.id}, erstellt von {task.creator.name ?? 'Unbekannt'}
+                                Aufgabe #{task.id}, erstellt von{' '}
+                                {task.creator.name ?? 'Unbekannt'}
                             </p>
                         </div>
                     </article>

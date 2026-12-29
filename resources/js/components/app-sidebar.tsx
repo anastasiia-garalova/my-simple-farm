@@ -1,12 +1,10 @@
 import { Link } from '@inertiajs/react';
 import {
-    AlertTriangle,
     BookOpen,
     Building2,
     CalendarCheck2,
     CalendarRange,
     ClipboardList,
-    FileText,
     FolderGit2,
     KeyRound,
     LayoutGrid,
@@ -15,7 +13,6 @@ import {
     Sprout,
     SquareCheckBig,
     Users,
-    Wheat,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -89,7 +86,6 @@ const mainNavItems: NavItem[] = [
         href: '/task-field-crop-assignments',
         icon: CalendarCheck2,
     },
-    
 ];
 
 const footerNavItems: NavItem[] = [

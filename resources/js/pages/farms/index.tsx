@@ -1,7 +1,13 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import type { BreadcrumbItem } from '@/types';
 
@@ -49,11 +55,16 @@ export default function FarmsIndexPage() {
                     <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                         <div className="space-y-1">
                             <CardTitle>Betriebe</CardTitle>
-                            <CardDescription>Stammdatenmodul für Betriebe als Einstieg in Phase 4.</CardDescription>
+                            <CardDescription>
+                                Stammdatenmodul für Betriebe als Einstieg in
+                                Phase 4.
+                            </CardDescription>
                         </div>
 
                         <Button asChild>
-                            <Link href="/farms/create">Neuen Betrieb anlegen</Link>
+                            <Link href="/farms/create">
+                                Neuen Betrieb anlegen
+                            </Link>
                         </Button>
                     </CardHeader>
 
@@ -77,31 +88,61 @@ export default function FarmsIndexPage() {
                                     >
                                         <div className="space-y-3">
                                             <div className="flex flex-wrap items-center gap-2">
-                                                <h3 className="font-semibold">{farm.name}</h3>
-                                                <Badge variant="outline">{farm.status}</Badge>
+                                                <h3 className="font-semibold">
+                                                    {farm.name}
+                                                </h3>
+                                                <Badge variant="outline">
+                                                    {farm.status}
+                                                </Badge>
                                             </div>
 
                                             <div className="text-sm text-muted-foreground">
                                                 <p>Standort: {farm.location}</p>
-                                                <p>Kontaktperson: {farm.contact_person || 'Keine Angabe'}</p>
+                                                <p>
+                                                    Kontaktperson:{' '}
+                                                    {farm.contact_person ||
+                                                        'Keine Angabe'}
+                                                </p>
                                             </div>
 
                                             <div className="text-xs text-muted-foreground">
-                                                <p>Erstellt von: {farm.creator.name || 'Unbekannt'}</p>
-                                                <p>Angelegt am: {farm.created_at || 'Unbekannt'}</p>
+                                                <p>
+                                                    Erstellt von:{' '}
+                                                    {farm.creator.name ||
+                                                        'Unbekannt'}
+                                                </p>
+                                                <p>
+                                                    Angelegt am:{' '}
+                                                    {farm.created_at ||
+                                                        'Unbekannt'}
+                                                </p>
                                             </div>
                                         </div>
 
                                         <div className="flex gap-2">
                                             {farm.can.view && (
-                                                <Button asChild variant="outline">
-                                                    <Link href={`/farms/${farm.id}`}>Details</Link>
+                                                <Button
+                                                    asChild
+                                                    variant="outline"
+                                                >
+                                                    <Link
+                                                        href={`/farms/${farm.id}`}
+                                                    >
+                                                        Details
+                                                    </Link>
                                                 </Button>
                                             )}
 
                                             {farm.can.update && (
-                                                <Button asChild variant="outline">
-                                                    <Link href={`/farms/${farm.id}/edit`}>Bearbeiten</Link>
+                                                <Button
+                                                    asChild
+                                                    variant="outline"
+                                                >
+                                                    <Link
+                                                        href={`/farms/${farm.id}/edit`}
+                                                    >
+                                                        Bearbeiten
+                                                    </Link>
                                                 </Button>
                                             )}
                                         </div>
