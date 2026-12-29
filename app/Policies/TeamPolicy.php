@@ -2,12 +2,12 @@
 
 namespace App\Policies;
 
-use App\Enums\HarvestTeamStatus;
-use App\Models\HarvestTeam;
+use App\Enums\TeamStatus;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
-class HarvestTeamPolicy
+class TeamPolicy
 {
     /**
      * Determine whether the user can view any models.
@@ -20,11 +20,11 @@ class HarvestTeamPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, HarvestTeam $harvestTeam): bool
+    public function view(User $user, Team $team): bool
     {
         return $user->hasRole('admin')
             || $user->can('manage fields')
-            || $harvestTeam->status === HarvestTeamStatus::Inactive;
+            || $team->status === TeamStatus::Inactive;
     }
 
     /**
@@ -38,13 +38,13 @@ class HarvestTeamPolicy
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, HarvestTeam $harvestTeam): bool
+    public function update(User $user, Team $team): bool
     {
         if ($user->hasRole('admin')) {
             return true;
         }
 
-        if ( $harvestTeam->status === HarvestTeamStatus::Inactive) {
+        if ( $team->status === TeamStatus::Inactive) {
             return false;
         }
 

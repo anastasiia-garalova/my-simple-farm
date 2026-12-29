@@ -80,24 +80,9 @@ const mainNavItems: NavItem[] = [
         icon: ClipboardList,
     },
     {
-        title: 'Ernten',
-        href: '/harvests',
-        icon: Wheat,
-    },
-    {
-        title: 'Ernteteams',
-        href: '/harvest-teams',
+        title: 'Teams',
+        href: '/teams',
         icon: Users,
-    },
-    {
-        title: 'Ernteerfassungen',
-        href: '/harvest-entries',
-        icon: FileText, 
-    },
-    {
-        title: 'Ernteverluste',
-        href: '/harvest-losses',
-        icon: AlertTriangle, // предупреждение / потери
     },
     {
         title: 'Aufgabenzuweisung',

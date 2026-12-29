@@ -2,13 +2,13 @@
 
 namespace App\Http\Requests;
 
-use App\Enums\HarvestStatus;
-use App\Enums\HarvestTeamMemberStatus;
+
+use App\Enums\TeamStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreHarvestTeamMemberRequest extends FormRequest
+class StoreTeamMemberRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -26,9 +26,9 @@ class StoreHarvestTeamMemberRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'harvest_team_id' => ['required', 'exists:harvest_teams,id'],
+            'team_id' => ['required', 'exists:teams,id'],
             'user_id' => ['required', 'exists:users,id'],
-            'status' => ['required', Rule::in(HarvestTeamMemberStatus::values())],
+            'status' => ['required', Rule::in(TeamStatus::values())],
         ];
     }
 }

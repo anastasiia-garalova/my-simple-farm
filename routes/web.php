@@ -4,10 +4,7 @@ use App\Http\Controllers\CropController;
 use App\Http\Controllers\FarmController;
 use App\Http\Controllers\FieldController;
 use App\Http\Controllers\FieldCropAssignmentController;
-use App\Http\Controllers\HarvestController;
-use App\Http\Controllers\HarvestEntryController;
-use App\Http\Controllers\HarvestLossController;
-use App\Http\Controllers\HarvestTeamController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\SeasonController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskTypeController;
@@ -166,77 +163,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('tasks/{task}', [TaskController::class, 'update'])
         ->name('tasks.update');
 
-    Route::get('harvests', [HarvestController::class, 'index'])
-        ->name('harvests.index');
+    Route::get('teams', [TeamController::class, 'index'])
+        ->name('teams.index');
 
-    Route::get('harvests/create', [HarvestController::class, 'create'])
-        ->name('harvests.create');
+    Route::get('teams/create', [TeamController::class, 'create'])
+        ->name('teams.create');
 
-    Route::post('harvests', [HarvestController::class, 'store'])
-        ->name('harvests.store');
+    Route::post('teams', [TeamController::class, 'store'])
+        ->name('teams.store');
 
-    Route::get('harvests/{harvest}', [HarvestController::class, 'show'])
-        ->name('harvests.show');
+    Route::get('teams/{team}', [TeamController::class, 'show'])
+        ->name('teams.show');
 
-    Route::get('harvests/{harvest}/edit', [HarvestController::class, 'edit'])
-        ->name('harvests.edit');
+    Route::get('teams/{team}/edit', [TeamController::class, 'edit'])
+        ->name('teams.edit');
 
-    Route::patch('harvests/{harvest}', [HarvestController::class, 'update'])
-        ->name('harvests.update');
-
-    Route::get('harvest-teams', [HarvestTeamController::class, 'index'])
-        ->name('harvest-teams.index');
-
-    Route::get('harvest-teams/create', [HarvestTeamController::class, 'create'])
-        ->name('harvest-teams.create');
-
-    Route::post('harvest-teams', [HarvestTeamController::class, 'store'])
-        ->name('harvest-teams.store');
-
-    Route::get('harvest-teams/{harvestTeam}', [HarvestTeamController::class, 'show'])
-        ->name('harvest-teams.show');
-
-    Route::get('harvest-teams/{harvestTeam}/edit', [HarvestTeamController::class, 'edit'])
-        ->name('harvest-teams.edit');
-
-    Route::patch('harvest-teams/{harvestTeam}', [HarvestTeamController::class, 'update'])
-        ->name('harvest-teams.update');
-
-    Route::get('harvest-entries', [HarvestEntryController::class, 'index'])
-        ->name('harvest-entries.index');
-
-    Route::get('harvest-entries/create', [HarvestEntryController::class, 'create'])
-        ->name('harvest-entries.create');
-
-    Route::post('harvest-entries', [HarvestEntryController::class, 'store'])
-        ->name('harvest-entries.store');
-
-    Route::get('harvest-entries/{harvestEntry}', [HarvestEntryController::class, 'show'])
-        ->name('harvest-entries.show');
-
-    Route::get('harvest-entries/{harvestEntry}/edit', [HarvestEntryController::class, 'edit'])
-        ->name('harvest-entries.edit');
-
-    Route::patch('harvest-entries/{harvestEntry}', [HarvestEntryController::class, 'update'])
-        ->name('harvest-entries.update');
-
-    Route::get('harvest-losses', [HarvestLossController::class, 'index'])
-            ->name('harvest-losses.index');
-
-    Route::get('harvest-losses/create', [HarvestLossController::class, 'create'])
-        ->name('harvest-losses.create');
-
-    Route::post('harvest-losses', [HarvestLossController::class, 'store'])
-        ->name('harvest-losses.store');
-
-    Route::get('harvest-losses/{harvestLoss}', [HarvestLossController::class, 'show'])
-        ->name('harvest-losses.show');
-
-    Route::get('harvest-losses/{harvestLoss}/edit', [HarvestLossController::class, 'edit'])
-        ->name('harvest-losses.edit');
-
-    Route::patch('harvest-losses/{harvestLoss}', [HarvestLossController::class, 'update'])
-        ->name('harvest-losses.update');
+    Route::patch('teams/{team}', [TeamController::class, 'update'])
+        ->name('teams.update');
 
         Route::get('task-field-crop-assignments', [TaskFieldCropAssignmentController::class, 'index'])
         ->name('task-field-crop-assignments.index');

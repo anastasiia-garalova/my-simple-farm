@@ -2,19 +2,17 @@
 
 namespace App\Services;
 
-use App\Models\HarvestTeam;
-use App\Models\HarvestTeamMember;
+use App\Models\Team;
 use App\Models\User;
-use Dflydev\DotAccessData\Data;
 
-class HarvestTeamService
+class TeamService
 {
     /**
      * Create a new class instance.
      */
-    public function create(array $data, User $user): HarvestTeam
+    public function create(array $data, User $user): Team
     {
-        return HarvestTeam::create([
+        return Team::create([
             'name' => $data['name'],
             'lead_person' => $data['lead_person'],
             'status' => $data['status'],
@@ -22,14 +20,14 @@ class HarvestTeamService
         ]);
     }
 
-    public function update(HarvestTeam $harvestTeam, array $data): HarvestTeam
+    public function update(Team $team, array $data): Team
     {
-        $harvestTeam->update([
+        $team->update([
             'name' => $data['name'],
             'lead_person' => $data['lead_person'],
             'status' => $data['status'],
         ]);
 
-        return $harvestTeam->refresh();
+        return $team->refresh();
     }
 }

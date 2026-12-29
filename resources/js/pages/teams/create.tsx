@@ -17,20 +17,20 @@ type Member = {
     email: string;
 };
 
-type HarvestTeamCreatePageProps = {
+type TeamCreatePageProps = {
     statuses: string[];
     members: Member[];
 };
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Ernte-Teams', href: '/harvest-teams' },
-    { title: 'Anlegen', href: '/harvest-teams/create' },
+    { title: 'Ernte-Teams', href: '/teams' },
+    { title: 'Anlegen', href: '/teams/create' },
 ];
 
-export default function HarvestTeamCreatePage({
+export default function TeamCreatePage({
     statuses,
     members,
-}: HarvestTeamCreatePageProps) {
+}: TeamCreatePageProps) {
     const form = useForm({
         name: '',
         lead_person: '',
@@ -40,7 +40,7 @@ export default function HarvestTeamCreatePage({
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        form.post('/harvest-teams');
+        form.post('/teams');
     };
 
     return (
@@ -59,7 +59,7 @@ export default function HarvestTeamCreatePage({
                         </div>
 
                         <Button asChild variant="outline">
-                            <Link href="/harvest-teams">Zur Übersicht</Link>
+                            <Link href="/teams">Zur Übersicht</Link>
                         </Button>
                     </CardHeader>
 

@@ -11,7 +11,7 @@ type Member = {
     email: string;
 };
 
-type HarvestTeamEntry = {
+type TeamEntry = {
     id: number;
     name: string;
     lead_person: string;
@@ -28,8 +28,8 @@ type HarvestTeamEntry = {
     };
 };
 
-type HarvestTeamsIndexPageProps = {
-    harvestTeams: HarvestTeamEntry[];
+type TeamsIndexPageProps = {
+    teams:  TeamEntry[];
     statuses: string[];
     flash?: {
         success?: string;
@@ -37,26 +37,26 @@ type HarvestTeamsIndexPageProps = {
 };
 
 const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'Ernte-Teams', href: '/harvest-teams' },
+    { title: 'Teams', href: '/teams' },
 ];
 
-export default function HarvestTeamsIndexPage() {
-    const { harvestTeams, flash } = usePage<HarvestTeamsIndexPageProps>().props;
+export default function TeamsIndexPage() {
+    const { teams, flash } = usePage<TeamsIndexPageProps>().props;
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Ernte-Teams" />
+            <Head title="Teams" />
 
             <div className="flex flex-1 flex-col gap-6 rounded-xl p-4">
                 <Card>
                     <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                         <div className="space-y-1">
-                            <CardTitle>Ernte-Teams</CardTitle>
+                            <CardTitle>Teams</CardTitle>
                             <CardDescription>Verwaltung aller Teams mit Status- und Mitgliederübersicht.</CardDescription>
                         </div>
 
                         <Button asChild>
-                            <Link href="/harvest-teams/create">Neues Team anlegen</Link>
+                            <Link href="/teams/create">Neues Team anlegen</Link>
                         </Button>
                     </CardHeader>
 
@@ -67,13 +67,13 @@ export default function HarvestTeamsIndexPage() {
                             </div>
                         )}
 
-                        {harvestTeams.length === 0 ? (
+                        {teams.length === 0 ? (
                             <div className="rounded-lg border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">
-                                Noch keine Ernte-Teams vorhanden.
+                                Noch keine Teams vorhanden.
                             </div>
                         ) : (
                             <div className="space-y-4">
-                                {harvestTeams.map((team) => (
+                                {teams.map((team) => (
                                     <div
                                         key={team.id}
                                         className="flex flex-col gap-4 rounded-lg border p-4 lg:flex-row lg:items-start lg:justify-between"
@@ -99,12 +99,12 @@ export default function HarvestTeamsIndexPage() {
                                         <div className="flex gap-2">
                                             {team.can.view && (
                                                 <Button asChild variant="outline">
-                                                    <Link href={`/harvest-teams/${team.id}`}>Details</Link>
+                                                    <Link href={`/teams/${team.id}`}>Details</Link>
                                                 </Button>
                                             )}
                                             {team.can.update && (
                                                 <Button asChild variant="outline">
-                                                    <Link href={`/harvest-teams/${team.id}/edit`}>Bearbeiten</Link>
+                                                    <Link href={`/teams/${team.id}/edit`}>Bearbeiten</Link>
                                                 </Button>
                                             )}
                                         </div>

@@ -17,10 +17,10 @@ type Member = {
     email: string;
 };
 
-type HarvestTeamEditPageProps = {
+type TeamEditPageProps = {
     statuses: string[];
     members: Member[];
-    harvestTeam: {
+    team: {
         id: number;
         name: string;
         lead_person: string;
@@ -29,32 +29,32 @@ type HarvestTeamEditPageProps = {
     };
 };
 
-export default function HarvestTeamEditPage({
+export default function TeamEditPage({
     statuses,
     members,
-    harvestTeam,
-}: HarvestTeamEditPageProps) {
+    team,
+}: TeamEditPageProps) {
     const form = useForm({
-        name: harvestTeam.name,
-        lead_person: harvestTeam.lead_person,
-        status: harvestTeam.status,
-        members: harvestTeam.members,
+        name: team.name,
+        lead_person: team.lead_person,
+        status: team.status,
+        members: team.members,
     });
 
     const breadcrumbs: BreadcrumbItem[] = [
-        { title: 'Ernte-Teams', href: '/harvest-teams' },
-        { title: harvestTeam.name, href: `/harvest-teams/${harvestTeam.id}` },
-        { title: 'Bearbeiten', href: `/harvest-teams/${harvestTeam.id}/edit` },
+        { title: 'Ernte-Teams', href: '/teams' },
+        { title: team.name, href: `/teams/${team.id}` },
+        { title: 'Bearbeiten', href: `/teams/${team.id}/edit` },
     ];
 
     const submit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        form.patch(`/harvest-teams/${harvestTeam.id}`);
+        form.patch(`/teams/${team.id}`);
     };
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title={`Team bearbeiten: ${harvestTeam.name}`} />
+            <Head title={`Team bearbeiten: ${team.name}`} />
 
             <div className="flex flex-1 flex-col gap-6 rounded-xl p-4">
                 <Card>
@@ -68,7 +68,7 @@ export default function HarvestTeamEditPage({
                         </div>
 
                         <Button asChild variant="outline">
-                            <Link href={`/harvest-teams/${harvestTeam.id}`}>
+                            <Link href={`/teams/${team.id}`}>
                                 Zur Detailseite
                             </Link>
                         </Button>

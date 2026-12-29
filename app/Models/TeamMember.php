@@ -4,18 +4,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class HarvestTeamMember extends Model
+class TeamMember extends Model
 {
     protected $fillable = [
-        'harvest_team_id',
+        'team_id',
         'user_id',
         'status',
         'created_by',
     ];
 
-    public function harvestTeam()
+    public function team()
     {
-        return $this->belongsTo(HarvestTeam::class);
+        return $this->belongsTo(Team::class);
     }
 
     public function user()

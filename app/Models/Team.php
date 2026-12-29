@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
-use App\Enums\HarvestTeamStatus;
+use App\Enums\TeamStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class HarvestTeam extends Model
+class Team extends Model
 {
 
     protected $fillable = [
@@ -17,7 +17,7 @@ class HarvestTeam extends Model
     ];
 
     protected $casts = [
-      'status' => HarvestTeamStatus::class,
+      'status' => TeamStatus::class,
     ];
 
     public function creator(): BelongsTo
@@ -27,11 +27,7 @@ class HarvestTeam extends Model
 
     public function members()
     {
-        return $this->belongsToMany(
-            User::class,
-            'harvest_team_members',  
-            'harvest_team_id',
-            'user_id'
+        return $this->belongsToMany( User::class, 'team_members', 'team_id','user_id'
         );
     }
 }

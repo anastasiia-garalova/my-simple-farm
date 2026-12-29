@@ -2,12 +2,11 @@
 
 namespace App\Enums;
 
-enum HarvestLossReason: string
+enum TeamStatus: string
 {
-    case Rain = 'rain';
-    case Rot = 'rot';
-    case Heat = 'heat';
-    case Disease = 'disease';
+    case Pending = 'pending';
+    case Completed = 'completed';
+    case Inactive = 'inactive';
 
     public static function values(): array
     {

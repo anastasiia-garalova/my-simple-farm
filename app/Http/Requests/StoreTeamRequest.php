@@ -2,13 +2,12 @@
 
 namespace App\Http\Requests;
 
-use App\Enums\HarvestEntryQualityNote;
-use App\Enums\HarvestEntryUnit;
+use App\Enums\TeamStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdateHarvestEntryRequest extends FormRequest
+class StoreTeamRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -26,11 +25,9 @@ class UpdateHarvestEntryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'harvest_id' => ['required', 'exists:harvests,id'],
-            'recorded_at' => ['required', 'date'],
-            'quantity' => ['required', 'numeric', 'min:1'],
-            'unit' => ['required', Rule::in(HarvestEntryUnit::values())],
-            'quality_note' => ['required', Rule::in(HarvestEntryQualityNote::values())],
+            'name' => ['required', 'string', 'max:150'],
+            'lead_person' => ['required', 'string', 'max:150'],
+            'status' => ['required', Rule::in(TeamStatus::values())],
         ];
     }
 }

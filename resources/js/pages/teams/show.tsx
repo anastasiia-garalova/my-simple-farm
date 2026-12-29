@@ -17,8 +17,8 @@ type Member = {
     email: string;
 };
 
-type HarvestTeamShowPageProps = {
-    harvestTeam: {
+type TeamShowPageProps = {
+    team: {
         id: number;
         name: string;
         lead_person: string;
@@ -38,26 +38,26 @@ type HarvestTeamShowPageProps = {
     };
 };
 
-export default function HarvestTeamShowPage() {
-    const { harvestTeam, flash } = usePage<HarvestTeamShowPageProps>().props;
+export default function TeamShowPage() {
+    const { team, flash } = usePage<TeamShowPageProps>().props;
 
     const breadcrumbs: BreadcrumbItem[] = [
-        { title: 'Ernte-Teams', href: '/harvest-teams' },
-        { title: harvestTeam.name, href: `/harvest-teams/${harvestTeam.id}` },
+        { title: 'Teams', href: '/teams' },
+        { title: team.name, href: `/teams/${team.id}` },
     ];
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title={harvestTeam.name} />
+            <Head title={team.name} />
 
             <div className="flex flex-1 flex-col gap-6 rounded-xl p-4">
                 <Card>
                     <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                         <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                                <CardTitle>{harvestTeam.name}</CardTitle>
+                                <CardTitle>{team.name}</CardTitle>
                                 <Badge variant="outline">
-                                    {harvestTeam.status}
+                                    {team.status}
                                 </Badge>
                             </div>
                             <CardDescription>
@@ -67,12 +67,12 @@ export default function HarvestTeamShowPage() {
 
                         <div className="flex gap-2">
                             <Button asChild variant="outline">
-                                <Link href="/harvest-teams">Zur Übersicht</Link>
+                                <Link href="/teams">Zur Übersicht</Link>
                             </Button>
-                            {harvestTeam.can.update && (
+                            {team.can.update && (
                                 <Button asChild variant="outline">
                                     <Link
-                                        href={`/harvest-teams/${harvestTeam.id}/edit`}
+                                        href={`/teams/${team.id}/edit`}
                                     >
                                         Bearbeiten
                                     </Link>
@@ -92,7 +92,7 @@ export default function HarvestTeamShowPage() {
                             <div className="rounded-lg border p-4">
                                 <p className="text-sm font-medium">Leitung</p>
                                 <p className="text-sm text-muted-foreground">
-                                    {harvestTeam.lead_person || 'Unbekannt'}
+                                    {team.lead_person || 'Unbekannt'}
                                 </p>
                             </div>
 
@@ -101,8 +101,8 @@ export default function HarvestTeamShowPage() {
                                     Erstellt von
                                 </p>
                                 <p className="text-sm text-muted-foreground">
-                                    {harvestTeam.creator.name || 'Unbekannt'} (
-                                    {harvestTeam.creator.email || '-'})
+                                    {team.creator.name || 'Unbekannt'} (
+                                    {team.creator.email || '-'})
                                 </p>
                             </div>
 
@@ -111,8 +111,8 @@ export default function HarvestTeamShowPage() {
                                     Mitglieder
                                 </p>
                                 <ul className="list-disc pl-5 text-sm text-muted-foreground">
-                                    {harvestTeam.members.length > 0
-                                        ? harvestTeam.members.map((m) => (
+                                    {team.members.length > 0
+                                        ? team.members.map((m) => (
                                               <li key={m.id}>
                                                   {m.name} ({m.email})
                                               </li>
