@@ -10,6 +10,8 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskTypeController;
 use App\Http\Controllers\TaskFieldCropAssignmentController;
 use App\Http\Controllers\Teaching\PermissionDemoController;
+use App\Http\Controllers\CustomerController;
+
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 
@@ -202,6 +204,26 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('task-field-crop-assignments/{taskFieldCropAssignment}', [TaskFieldCropAssignmentController::class, 'destroy'])
     ->name('task-field-crop-assignments.destroy');
 
+    Route::get('customers', [CustomerController::class, 'index'])
+        ->name('customers.index');
+
+    Route::get('customers/create', [CustomerController::class, 'create'])
+        ->name('customers.create');
+
+    Route::post('customers', [CustomerController::class, 'store'])
+        ->name('customers.store');
+
+    Route::get('customers/{customer}', [CustomerController::class, 'show'])
+        ->name('customers.show');
+
+    Route::get('customers/{customer}/edit', [CustomerController::class, 'edit'])
+        ->name('customers.edit');
+
+    Route::patch('customers/{customer}', [CustomerController::class, 'update'])
+        ->name('customers.update');
+
+    Route::delete('customers/{customer}', [CustomerController::class, 'destroy'])
+        ->name('customers.destroy');
 });
 
 require __DIR__.'/settings.php';

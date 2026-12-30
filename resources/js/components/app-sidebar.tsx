@@ -5,6 +5,7 @@ import {
     CalendarCheck2,
     CalendarRange,
     ClipboardList,
+    ContactRound,
     FolderGit2,
     KeyRound,
     LayoutGrid,
@@ -80,6 +81,11 @@ const mainNavItems: NavItem[] = [
         title: 'Teams',
         href: '/teams',
         icon: Users,
+    },
+    {
+        title: 'Customers',
+        href: '/customers',
+        icon: ContactRound,
     },
     {
         title: 'Aufgabenzuweisung',

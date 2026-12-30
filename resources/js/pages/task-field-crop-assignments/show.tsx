@@ -212,15 +212,15 @@ function getTaskStyle(type?: string | null) {
 
 function formatDate(dateString: string | null | undefined): string {
     if (!dateString) {
-return 'Nicht festgelegt';
-}
+        return 'Nicht festgelegt';
+    }
 
     const datePart = dateString.slice(0, 10);
     const parts = datePart.split('-');
 
     if (parts.length !== 3) {
-return dateString;
-}
+        return dateString;
+    }
 
     const [year, month, day] = parts;
 
@@ -229,14 +229,14 @@ return dateString;
 
 function formatCost(cost: number | string | null | undefined): string {
     if (cost === null || cost === undefined || cost === '') {
-return '—';
-}
+        return '—';
+    }
 
     const num = typeof cost === 'string' ? parseFloat(cost) : cost;
 
     if (isNaN(num)) {
-return '—';
-}
+        return '—';
+    }
 
     return (
         new Intl.NumberFormat('de-DE', {

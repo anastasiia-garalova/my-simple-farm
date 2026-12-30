@@ -166,40 +166,40 @@ function getFallbackIcon(type?: string | null) {
     const value = type?.toLowerCase() ?? '';
 
     if (value.includes('ernte') || value.includes('uborka')) {
-return Wheat;
-}
+        return Wheat;
+    }
 
     if (value.includes('bewässer') || value.includes('wasser')) {
-return Droplets;
-}
+        return Droplets;
+    }
 
     if (value.includes('düng') || value.includes('udobren')) {
-return FlaskConical;
-}
+        return FlaskConical;
+    }
 
     if (value.includes('unkraut') || value.includes('sornyak')) {
-return Bug;
-}
+        return Bug;
+    }
 
     if (value.includes('aussaat') || value.includes('posev')) {
-return Sprout;
-}
+        return Sprout;
+    }
 
     if (value.includes('hand') || value.includes('manuell')) {
-return Hand;
-}
+        return Hand;
+    }
 
     if (value.includes('mähen')) {
-return Scissors;
-}
+        return Scissors;
+    }
 
     if (value.includes('pflanz')) {
-return Flower2;
-}
+        return Flower2;
+    }
 
     if (value.includes('boden') || value.includes('vspash')) {
-return Shovel;
-}
+        return Shovel;
+    }
 
     return Tractor;
 }
@@ -244,14 +244,14 @@ const TABS = [
 
 function formatDate(dateString: string | null): string {
     if (!dateString) {
-return 'Ohne Datum';
-}
+        return 'Ohne Datum';
+    }
 
     const parts = dateString.split('-');
 
     if (parts.length !== 3) {
-return dateString;
-}
+        return dateString;
+    }
 
     const [year, month, day] = parts;
 
@@ -260,14 +260,14 @@ return dateString;
 
 function formatCost(cost: number | string | null): string {
     if (cost === null || cost === undefined || cost === '') {
-return '—';
-}
+        return '—';
+    }
 
     const num = typeof cost === 'string' ? parseFloat(cost) : cost;
 
     if (isNaN(num)) {
-return '—';
-}
+        return '—';
+    }
 
     return (
         new Intl.NumberFormat('de-DE', {
